@@ -1,0 +1,55 @@
+<!-- <p>metagrid works!</p>
+
+<div *ngIf="persons$">
+
+    <div *ngFor="let person of persons$|async">
+
+        <h4 style="font-weight: 600;padding-top:2em;">Links of {{person.name}}</h4>        
+
+        <div *ngFor="let link of person.resources">
+
+            <a [href]="link.link.uri" target="_blank">{{link.provider.slug}}</a>
+
+        </div>
+
+    </div>
+
+</div> -->
+
+<div class="metagrid-header">
+  {{ getI18nTextSync('customizing.addon.metagrid.linksProvidedBy', {
+      de: 'Metagrid.ch Links',
+      en: 'Links by Metagrid.ch',
+      fr: 'Liens Metagrid.ch',
+      it: 'Link Metagrid.ch'
+    }) }}
+</div>
+
+@if (personsList; as persons) {
+  @for (person of persons; track person?.id) {
+    <div class="metagrid-heading">
+      {{ getI18nTextSync('customizing.addon.metagrid.linksOf', {
+            de: 'Links zu',
+            en: 'Links for',
+            fr: 'Liens pour',
+            it: 'Link per'
+          }) }} {{ getDisplayName(person) }}
+    </div>
+    @if (hasDisplayableLinks(person)) {
+      @for (link of getFilteredResources(person); track link.link.uri) {
+        <div>
+          <a class="metagrid-link" [href]="link.link.uri" target="_blank">{{ link.provider.label }}</a>
+        </div>
+      }
+    } @else {
+      <p>
+        {{ getI18nTextSync('customizing.addon.metagrid.noLinks', {
+            de: 'Keine Links verfügbar für',
+            en: 'No links available for',
+            fr: 'Aucun lien disponible pour',
+            it: 'Nessun link disponibile per'
+          }) }} {{ person.name }}
+      </p>
+    }
+  }
+}

@@ -1,0 +1,50 @@
+/* Default styles for links rendered by MetagridComponent */
+
+.metagrid-header {
+    font: var(--sys-title-medium);
+    letter-spacing: var(--sys-title-medium-tracking);
+	margin: 0;
+	padding-top: 2em;
+}
+
+.metagrid-link {
+	display: inline-block; /* enables transform and background on hover */
+	text-decoration: none; /* no underline by default */
+	text-transform: none;
+	color: #069; /* base link color */
+    font: var(--sys-body-medium);
+    letter-spacing: var(--sys-body-medium-tracking);
+	background-color: #fff; /* white background */
+	padding-block: 0; /* no vertical padding */
+	padding-inline: 0; /* no horizontal padding */
+	transition: all 0.3s ease; /* smooth hover effects */
+}
+
+/* Hover (and optional focus) state as requested */
+.metagrid-link:hover {
+	text-decoration: underline; /* underline on hover */
+	text-transform: none;
+	color: #069; /* hover text color */
+    font: var(--sys-body-medium);
+    letter-spacing: var(--sys-body-medium-tracking);
+	background-color: #f0f0f0; /* light background on hover */
+	transform: scale(1.05); /* slight scale on hover */
+}
+
+.metagrid-link:focus-visible {
+	outline: 2px solid #005ea5;
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* Headings styling for Metagrid section */
+.metagrid-heading {
+	font: var(--sys-title-small);
+	margin: 0;
+	padding-top: 2em;
+}
+
+.metagrid-heading + .metagrid-heading {
+	margin-top: 1.25em; /* space between consecutive headings if any */
+}
+

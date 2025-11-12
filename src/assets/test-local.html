@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CustomModule Local Smoke Test</title>
+</head>
+<body>
+  <h1>CustomModule - Local Smoke Test</h1>
+  <div id="status">Starting...</div>
+
+  <!-- Zone.js is required by Angular runtime when bootstrapping modules in a plain page -->
+  <!-- Try local asset first (served from /assets/zone.min.js), then fall back to CDN -->
+  <script>
+    (function(){
+      const local = '/assets/zone.min.js';
+      const cdn = 'https://cdn.jsdelivr.net/npm/zone.js@0.14.10/dist/zone.min.js';
+
+      function load(src) {
+        return new Promise((res, rej) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.onload = () => { console.log('zone.js loaded from', src, 'version=', window.Zone && window.Zone.version); res(src); };
+          s.onerror = (e) => { console.warn('zone.js failed to load from', src, e); rej(e); };
+          document.head.appendChild(s);
+        });
+      }
+
+      // Try local first, then CDN
+      load(local).catch(() => load(cdn).catch((e) => console.error('Both local and CDN zone.js failed to load', e)));
+    })();
+  </script>
+  <script type="module">
+    (async () => {
+      const status = (s) => { document.getElementById('status').innerText = s; console.log(s); };
+      try {
+        // Wait for Zone to be available (max 2s)
+        const waitForZone = () => new Promise((res, rej) => {
+          const start = Date.now();
+          (function check(){
+            if (window.Zone) return res(true);
+            if (Date.now() - start > 2000) return rej(new Error('Zone not available after 2s'));
+            setTimeout(check, 50);
+          })();
+        });
+        await waitForZone();
+        console.log('Zone present:', !!window.Zone, 'version:', window.Zone && window.Zone.version);
+        status('Importing remoteEntry from http://localhost:4201/remoteEntry.js');
+        // Load remoteEntry.js as a module container
+        const container = await import('http://localhost:4201/remoteEntry.js');
+        status('remoteEntry imported');
+
+        // Get the exposed module factory
+        status('Requesting exposed module "./custom-module"');
+        const factory = await container.get('./custom-module');
+        status('Factory retrieved');
+
+        // Execute the factory to get the module exports
+        const moduleExports = factory();
+        status('Module factory executed');
+
+        // If the bootstrap function is exported, call it to bootstrap the remote app inside this page
+        // For smoke-testing, pass mock HTTP providers if available from the module
+        let bootstrapResult = null;
+        if (moduleExports && moduleExports.bootstrapRemoteApp) {
+          status('Calling bootstrapRemoteApp() with mock providers');
+          
+          // If module exports mock providers, use them; otherwise bootstrap with empty providers
+          const providers = moduleExports.getMockProvidersForTest ? moduleExports.getMockProvidersForTest() : [];
+          if (providers.length > 0) {
+            console.log('Using mock providers for smoke-test:', providers);
+          } else {
+            console.log('No mock providers available; PersonService will return null.');
+          }
+          
+          bootstrapResult = await moduleExports.bootstrapRemoteApp({ providers });
+          status('bootstrapRemoteApp() complete');
+          console.log('bootstrapResult:', bootstrapResult);
+        } else {
+          console.warn('bootstrapRemoteApp not found on module exports', moduleExports);
+          status('bootstrapRemoteApp not found on module exports');
+        }
+
+        // Try to find the registered web component constructor
+        // The remote's ngDoBootstrap() creates custom elements but may not register them in customElements.
+        // Try multiple strategies:
+        const selectorsToTry = ['nde-full-display-details-after', 'nde-full-display-details'];
+        let ctor = null;
+
+        // Strategy 1: check customElements registry
+        for (const name of selectorsToTry) {
+          const defined = customElements.get(name);
+          if (defined) {
+            ctor = defined;
+            console.log('Found constructor via customElements.get for', name);
+            break;
+          } else {
+            console.log('customElements.get(' + name + ') returned:', defined);
+          }
+        }
+
+        // Strategy 2: if bootstrap returned the module instance, check for a method to get component refs
+        if (!ctor && bootstrapResult) {
+          console.log('Attempting to retrieve constructor from bootstrap result...');
+          for (const name of selectorsToTry) {
+            // Try to call getComponentRef if it exists
+            if (bootstrapResult.instance && typeof bootstrapResult.instance.getComponentRef === 'function') {
+              ctor = bootstrapResult.instance.getComponentRef(name);
+              if (ctor) {
+                console.log('Found constructor via bootstrapResult.instance.getComponentRef for', name);
+                break;
+              }
+            }
+          }
+        }
+
+        if (!ctor) {
+          // List all registered custom elements for debugging
+          console.log('Registered custom elements:', Array.from(customElements));
+          console.log('bootstrapResult.instance:', bootstrapResult && bootstrapResult.instance);
+          status('Constructor not found. Attempting manual registration...');
+        }
+
+        if (!ctor) {
+          status('Could not find a constructor automatically. Check console for details.');
+          console.error('Constructor lookup failed.');
+          return;
+        }
+
+        status('Found constructor; instantiating web component...');
+
+        // The constructor is already registered in customElements under its original key.
+        // Create an instance directly using the tag name it's registered as.
+        const tagName = 'nde-full-display-details-after';
+        
+        // Create test element and set a minimal hostComponent expected by Metagrid
+        const el = document.createElement(tagName);
+        el.hostComponent = { searchResult: { pnx: { display: { lds50: ['(DE-588)118536219'] } } } };
+        document.body.appendChild(el);
+
+        status('Instance appended. Check Console for Metagrid logs.');
+      } catch (err) {
+        console.error('Smoke test error', err);
+        document.getElementById('status').innerText = 'Error: ' + err.message;
+      }
+    })();
+  </script>
+</body>
+</html>
