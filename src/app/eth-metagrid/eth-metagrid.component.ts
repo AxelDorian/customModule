@@ -2,7 +2,7 @@ import { AfterViewInit, Component, inject, Inject, Input } from '@angular/core';
 import { of, Observable, catchError, map, forkJoin, tap, switchMap } from 'rxjs';
 import { EthMetagridService, Person } from './eth-metagrid.service';
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslationHelperService } from '../metagrid/translation-helper.service';
 import { createFeatureSelector, createSelector, Store } from '@ngrx/store';
 
 type FullDisplayState = {selectedRecordId:string};
@@ -49,7 +49,7 @@ export class EthMetagridComponent implements AfterViewInit {
   constructor(
     @Inject('MODULE_PARAMETERS') public moduleParameters: any,
     private metagridService: EthMetagridService,
-    private translate: TranslateService,
+    private i18n: TranslationHelperService,
     @Inject(DOCUMENT) private document: Document    
   ) {}
 
@@ -256,16 +256,9 @@ export class EthMetagridComponent implements AfterViewInit {
   }
 
 
+  /** Delegated to shared helper service */
   getI18nText(key: string, fallback: { [lang: string]: string }): Observable<string> {
-    return this.translate.get(key).pipe(
-      map(value => {
-        if (value === key) {
-          const lang = this.translate.currentLang || 'en';
-          return fallback[lang] ?? fallback['en'] ?? key;
-        }
-        return value;
-      })
-    );
+    return this.i18n.getI18nText(key, fallback);
   }
 
   getRecord$(hostComponent: any) {

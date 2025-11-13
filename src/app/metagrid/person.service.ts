@@ -1,41 +1,142 @@
 import { Injectable, Optional } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { forkJoin, map, Observable, throwError, catchError, of, shareReplay } from 'rxjs';
-import { ApiResults, Person } from '../models/persons.model';
-import { providerLabels } from '../models/provider-labels'; // Import the providerLabels mapping
+import { forkJoin, map, Observable, catchError, of, shareReplay, tap, take, mergeMap, from } from 'rxjs';
+import { ApiResults, Person, ProvidersApiResponse, ProviderDetail } from './metagrid.models';
+import { providerLabels, PERSONS_TTL_MS, PERSONS_MAX_ENTRIES, Locale, METAGRID_DEBUG } from './metagrid.constants';
 
 @Injectable()
 export class PersonService {
-  // Cache per single GND: stores cold shared observables of Person[] for each GND
-  private gndRequestCache = new Map<string, Observable<Person[]>>();
+  /** TTL for cached person results (ms). Adjust based on freshness needs. */
+  // Use centralized constants (can be tuned in one place)
+  private readonly PERSONS_TTL_MS = PERSONS_TTL_MS;
+  private readonly PERSONS_MAX_ENTRIES = PERSONS_MAX_ENTRIES;
 
-  constructor(@Optional() private http?: HttpClient) {}
+  /** Cache entry structure with timestamps for TTL + LRU tracking. */
+  private gndRequestCache = new Map<string, { value$: Observable<Person[]>; created: number; lastAccess: number }>();
+  /** Tracks keys currently being warmed to avoid duplicate in-flight warmups. */
+  private inFlightWarm = new Set<string>();
+  /** Optional simple stats (dev only). */
+  public stats = { hits: 0, misses: 0, evictions: 0 };  
+  
+  // Cache for providers list from API
+  private providersCache$?: Observable<ProviderDetail[]>;
+  
+  // In-memory map: slug -> ProviderDetail for fast lookup
+  private providersBySlug = new Map<string, ProviderDetail>();
+
+  constructor(@Optional() private http?: HttpClient) {
+    // Eagerly fetch providers on service construction if http available
+    if (this.http) {
+      this.getAllProviders().subscribe();
+    }
+  }
 
   /** Clears the in-memory cache (useful for debugging or if data sources change). */
   clearCache() {
     this.gndRequestCache.clear();
+    this.inFlightWarm.clear();
+    this.stats = { hits: 0, misses: 0, evictions: 0 };
   }
 
-  getPersons(gnds: string): Observable<Person[] | null> {
+  /**
+   * Fetches all providers from api.metagrid.ch/providers.
+   * Returns cached observable if already fetched.
+   */
+  getAllProviders(): Observable<ProviderDetail[]> {
+    if (this.providersCache$) {
+      return this.providersCache$;
+    }
+
+    if (!this.http) {
+      if (METAGRID_DEBUG) {
+        console.warn('[PersonService] HttpClient unavailable, cannot fetch providers');
+      }
+      return of([]);
+    }
+
+    if (METAGRID_DEBUG) {
+      console.log('[Metagrid API] Fetching providers list');
+    }
+    this.providersCache$ = this.http.get<ProvidersApiResponse>('https://api.metagrid.ch/providers').pipe(
+      map(response => response.providers || []),
+      tap(providers => {
+        // Build slug lookup map
+        this.providersBySlug.clear();
+        providers.forEach(p => this.providersBySlug.set(p.slug, p));
+        if (METAGRID_DEBUG) {
+          console.log('[Metagrid API] Loaded', providers.length, 'providers');
+        }
+      }),
+      catchError(error => {
+        // Always log API errors
+        console.error('[Metagrid API] Failed to fetch providers:', error);
+        this.providersCache$ = undefined; // Clear cache so retry is possible
+        return of([]);
+      }),
+      shareReplay({ bufferSize: 1, refCount: false }) // Keep alive even when no subscribers
+    );
+
+    return this.providersCache$;
+  }
+
+  /**
+   * Gets the localized label for a provider slug.
+   * @param slug Provider slug (e.g., 'gnd', 'viaf')
+   * @param lang Preferred language ('de', 'en', 'fr', 'it')
+   * @returns Localized provider short description, or slug if not found
+   */
+  getProviderLabel(slug: string, lang: Locale = 'en'): string {
+    const provider = this.providersBySlug.get(slug);
+    
+    if (provider) {
+      // Find translation for requested language
+      const translation = provider.provider_details.find(d => d.lang === lang);
+      if (translation?.short_description) {
+        return translation.short_description;
+      }
+      // If short_description missing, try name as fallback
+      if (translation?.name) {
+        return translation.name;
+      }
+      
+      // Fallback to any available translation with fallback flag
+      const fallbackTranslation = provider.provider_details.find(d => d.fallback);
+      if (fallbackTranslation?.short_description) {
+        return fallbackTranslation.short_description;
+      }
+      if (fallbackTranslation?.name) {
+        return fallbackTranslation.name;
+      }
+    }
+
+    // Ultimate fallback: static hardcoded labels or slug
+    return providerLabels[slug] || slug;
+  }
+
+  getPersons(gnds: string, lang: Locale = 'en'): Observable<Person[] | null> {
     if (!this.http) {
       // Degrade gracefully when HttpClient is unavailable (host did not provide HttpClientModule)
       return of(null);
     }
 
-    console.log('PersonService.getPersons(): called with GNDs =', gnds);
+    if (METAGRID_DEBUG) {
+      console.log('PersonService.getPersons(): called with GNDs =', gnds);
+    }
 
     // Split the GNDs into an array of individual IDs
     const gndsArray = gnds.split(',');
 
     // Create an array of observables for each query, using cache per-GND
-    const requests = gndsArray.map((gnd) => this.fetchPersonsForGnd(gnd));
+    const requests = gndsArray.map((gnd) => this.fetchPersonsForGnd(gnd, lang));
 
     // Combine all the responses from the multiple requests
     return forkJoin(requests).pipe(
       map((results: Person[][]) => {
         // Flatten the array and remove any empty arrays
         const persons = results.flat();
-        console.log('PersonService.getPersons(): aggregated results', { queries: gndsArray.length, personsCount: persons.length });
+        if (METAGRID_DEBUG) {
+          console.log('PersonService.getPersons(): aggregated results', { queries: gndsArray.length, personsCount: persons.length });
+        }
 
         // If we have any persons, return them as a single Persons object (or null if empty)
         return persons.length > 0 ? persons : null; // Return the list of persons or null
@@ -43,36 +144,57 @@ export class PersonService {
     );
   }
 
-  private fetchPersonsForGnd(gnd: string): Observable<Person[]> {
-    // If cached, reuse the shared observable
-    const existing = this.gndRequestCache.get(gnd);
+  private fetchPersonsForGnd(gnd: string, lang: Locale = 'en'): Observable<Person[]> {
+    const now = Date.now();
+    const cacheKey = `${gnd}:${lang}`; // include language in key
+    const existing = this.gndRequestCache.get(cacheKey);
     if (existing) {
-      console.log('[Metagrid API] Cache hit for GND', gnd);
-      return existing;
+      const age = now - existing.created;
+      if (age < this.PERSONS_TTL_MS) {
+        existing.lastAccess = now;
+        this.stats.hits++;
+        if (METAGRID_DEBUG) {
+          console.log('[Metagrid API] Cache hit', { gnd, lang, ageMs: age });
+        }
+        return existing.value$;
+      } else {
+        // Expired entry
+        if (METAGRID_DEBUG) {
+          console.log('[Metagrid API] Cache expired', { gnd, lang, ageMs: age });
+        }
+        this.gndRequestCache.delete(cacheKey);
+      }
     }
 
+    this.stats.misses++;
     const url = `https://api.metagrid.ch/search?group=1&skip=0&take=50&provider=gnd&query=${encodeURIComponent(gnd)}`;
     const start = performance.now?.() ?? Date.now();
-    console.log('[Metagrid API] Request →', { gnd, url });
+    if (METAGRID_DEBUG) {
+      console.log('[Metagrid API] Request →', { gnd, lang, url });
+    }
 
-    const request$ = this.http!.get<ApiResults>(url).pipe(
+    const value$ = this.http!.get<ApiResults>(url).pipe(
       map((response: ApiResults) => {
         const durationMs = (performance.now?.() ?? Date.now()) - start;
-        console.log('[Metagrid API] Response ✔', { gnd, durationMs, meta: response?.meta, concordancesCount: (response as any)?.concordances?.length ?? 0 });
+        if (METAGRID_DEBUG) {
+          console.log('[Metagrid API] Response ✔', { gnd, durationMs, meta: response?.meta, concordancesCount: (response as any)?.concordances?.length ?? 0 });
+        }
 
         if (!response || !response.concordances || response.concordances.length === 0) {
-          console.warn(`No valid "concordances" found for GND ${gnd}`);
+          if (METAGRID_DEBUG) {
+            console.warn(`No valid "concordances" found for GND ${gnd}`);
+          }
           return [];
         }
 
         return response.concordances.map((concordance) => {
           const resources = (concordance.resources || []).map((resource) => {
             const uri = resource.link?.uri || '';
-            if (!uri) {
-              console.warn(`Missing URI for resource in concordance:`, concordance);
+            if (!uri && METAGRID_DEBUG) {
+              console.warn('Missing URI for resource in concordance:', concordance);
             }
             const slug = resource.provider?.slug || '';
-            const label = providerLabels[slug] || 'Unknown Provider';
+            const label = this.getProviderLabel(slug, lang);
             return {
               link: { uri },
               metadata: {
@@ -95,27 +217,79 @@ export class PersonService {
       }),
       catchError((error: HttpErrorResponse) => {
         const durationMs = (performance.now?.() ?? Date.now()) - start;
+        // Always log API errors
         console.error('[Metagrid API] Response ✖', { gnd, durationMs, status: error.status, message: error.message, url });
+        // Remove failed cache entry (if any) so future attempts can retry.
+        this.gndRequestCache.delete(cacheKey);
         return of([]);
       }),
-      // Share and cache the last successful emission so repeated subscribers don't refetch
       shareReplay({ bufferSize: 1, refCount: true })
     );
 
-    this.gndRequestCache.set(gnd, request$);
-    return request$;
+    this.gndRequestCache.set(cacheKey, { value$: value$, created: now, lastAccess: now });
+    this.evictIfNeeded();
+    return value$;
   }
 
-  private handleError(error: HttpErrorResponse): Observable<never> {
-    let errorMessage = '';
-
-    if (error.error instanceof ErrorEvent) {
-      errorMessage = `Client error (Network?): ${error.error.message}`;
-    } else {
-      errorMessage = `Server error (Status: ${error.status}): ${error.message}`;
+  /** Proactively warm cache for a list of GNDs (distinct) without awaiting UI rendering. */
+  preWarmPersons(gnds: string[] | string, lang: Locale = 'en', concurrency = 5): void {
+    const list = Array.isArray(gnds) ? gnds : gnds.split(',');
+    const distinct = Array.from(new Set(list.map(g => g.trim()).filter(Boolean)));
+    if (!this.http) return;
+    if (distinct.length === 0) return;
+    if (METAGRID_DEBUG) {
+      console.log('[Metagrid API] Pre-warm start', { count: distinct.length, lang });
     }
 
-    console.error('Caught error:', errorMessage);
-    return throwError(() => new Error(errorMessage));
+    from(distinct).pipe(
+      mergeMap(gnd => {
+        const key = `${gnd}:${lang}`;
+        if (this.inFlightWarm.has(key)) {
+          return of(null); // skip duplicate warm
+        }
+        const existing = this.gndRequestCache.get(key);
+        if (existing && (Date.now() - existing.created) < this.PERSONS_TTL_MS) {
+          // Already warm & fresh
+          return of(null);
+        }
+        this.inFlightWarm.add(key);
+        return this.fetchPersonsForGnd(gnd, lang).pipe(
+          take(1),
+          tap(() => this.inFlightWarm.delete(key)),
+          catchError(() => {
+            this.inFlightWarm.delete(key);
+            return of(null);
+          })
+        );
+      }, concurrency)
+    ).subscribe({
+      complete: () => {
+        if (METAGRID_DEBUG) {
+          console.log('[Metagrid API] Pre-warm complete');
+        }
+      }
+    });
   }
+
+  /** Evicts least-recently-accessed entries if cache size exceeds limit. */
+  private evictIfNeeded(): void {
+    if (this.gndRequestCache.size <= this.PERSONS_MAX_ENTRIES) return;
+    let lruKey: string | undefined;
+    let oldest = Infinity;
+    for (const [key, entry] of this.gndRequestCache.entries()) {
+      if (entry.lastAccess < oldest) {
+        oldest = entry.lastAccess;
+        lruKey = key;
+      }
+    }
+    if (lruKey) {
+      this.gndRequestCache.delete(lruKey);
+      this.stats.evictions++;
+      if (METAGRID_DEBUG) {
+        console.log('[Metagrid API] Evicted LRU cache entry', { key: lruKey, oldestAgeMs: Date.now() - oldest });
+      }
+    }
+  }
+
+  // Removed unused handleError helper (was never referenced). Errors handled inline in pipes.
 }

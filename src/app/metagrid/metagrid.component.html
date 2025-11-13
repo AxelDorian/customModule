@@ -1,55 +1,65 @@
-<!-- <p>metagrid works!</p>
+@if (isLoading) {
+  <div class="metagrid-loading" role="status" aria-live="polite">
+    <div class="metagrid-spinner" aria-hidden="true"></div>
+    <span class="metagrid-loading-text">
+      {{ getI18nTextSync('customizing.addon.metagrid.loading', {
+          de: 'Lade Metagrid-Links...',
+          en: 'Loading Metagrid links...',
+          fr: 'Chargement des liens Metagrid...',
+          it: 'Caricamento dei link Metagrid...'
+        }) }}
+    </span>
+  </div>
+}
 
-<div *ngIf="persons$">
+@if (errorMessage) {
+  <div class="metagrid-error" role="alert" aria-live="assertive">
+    <span class="metagrid-error-icon" aria-hidden="true">⚠️</span>
+    <span class="metagrid-error-text">{{ errorMessage }}</span>
+  </div>
+}
 
-    <div *ngFor="let person of persons$|async">
+@if (!isLoading && !errorMessage && hasAnyLinks()) {
+  <section class="metagrid-section" aria-labelledby="metagrid-header">
+    <h2 id="metagrid-header" class="metagrid-header">
+      {{ getI18nTextSync('customizing.addon.metagrid.linksProvidedBy', {
+          de: 'Metagrid.ch Links',
+          en: 'Links by Metagrid.ch',
+          fr: 'Liens Metagrid.ch',
+          it: 'Link Metagrid.ch'
+        }) }}
+    </h2>
 
-        <h4 style="font-weight: 600;padding-top:2em;">Links of {{person.name}}</h4>        
-
-        <div *ngFor="let link of person.resources">
-
-            <a [href]="link.link.uri" target="_blank">{{link.provider.slug}}</a>
-
-        </div>
-
-    </div>
-
-</div> -->
-
-<div class="metagrid-header">
-  {{ getI18nTextSync('customizing.addon.metagrid.linksProvidedBy', {
-      de: 'Metagrid.ch Links',
-      en: 'Links by Metagrid.ch',
-      fr: 'Liens Metagrid.ch',
-      it: 'Link Metagrid.ch'
-    }) }}
-</div>
-
-@if (personsList; as persons) {
-  @for (person of persons; track person?.id) {
-    <div class="metagrid-heading">
-      {{ getI18nTextSync('customizing.addon.metagrid.linksOf', {
-            de: 'Links zu',
-            en: 'Links for',
-            fr: 'Liens pour',
-            it: 'Link per'
-          }) }} {{ getDisplayName(person) }}
-    </div>
-    @if (hasDisplayableLinks(person)) {
-      @for (link of getFilteredResources(person); track link.link.uri) {
-        <div>
-          <a class="metagrid-link" [href]="link.link.uri" target="_blank">{{ link.provider.label }}</a>
-        </div>
+    @if (personsList; as persons) {
+      @for (person of persons; track person?.id) {
+        @if (hasDisplayableLinks(person)) {
+          <article class="metagrid-person-section" [attr.aria-label]="'Links for ' + getDisplayName(person)">
+            <h3 class="metagrid-heading">
+              {{ getI18nTextSync('customizing.addon.metagrid.linksOf', {
+                    de: 'Links zu',
+                    en: 'Links for',
+                    fr: 'Liens pour',
+                    it: 'Link per'
+                  }) }} {{ getDisplayName(person) }}
+            </h3>
+            <nav [attr.aria-label]="'External resources for ' + getDisplayName(person)">
+              <ul class="metagrid-links-list">
+                @for (link of getFilteredResources(person); track link.link.uri) {
+                  <li>
+                    <a class="metagrid-link" 
+                       [href]="link.link.uri" 
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       [attr.aria-label]="getAccessibleLinkLabel(link.provider.label)">
+                      {{ link.provider.label }}
+                    </a>
+                  </li>
+                }
+              </ul>
+            </nav>
+          </article>
+        }
       }
-    } @else {
-      <p>
-        {{ getI18nTextSync('customizing.addon.metagrid.noLinks', {
-            de: 'Keine Links verfügbar für',
-            en: 'No links available for',
-            fr: 'Aucun lien disponible pour',
-            it: 'Nessun link disponibile per'
-          }) }} {{ person.name }}
-      </p>
     }
-  }
+  </section>
 }

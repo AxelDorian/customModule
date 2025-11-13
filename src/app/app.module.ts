@@ -8,24 +8,23 @@ import {selectorComponentMap} from "./custom1-module/customComponentMappings";
 import {TranslateModule} from "@ngx-translate/core";
 import { CommonModule } from '@angular/common';
 import { MetagridComponent } from './metagrid/metagrid.component';
-import { PersonService } from './metagrid/person.service';
 import { AutoAssetSrcDirective } from './services/auto-asset-src.directive';
 
 export const AppModule = ({providers}: {providers:any}) => {
   @NgModule({
     declarations: [
     AppComponent,
-    AutoAssetSrcDirective,
-    MetagridComponent
+    AutoAssetSrcDirective
     ],
     exports: [AutoAssetSrcDirective],
     imports: [
       BrowserModule,
       CommonModule,
       HttpClientModule,
-      TranslateModule.forRoot({})
+      TranslateModule.forRoot({}),
+      MetagridComponent
     ],
-  providers: [PersonService, ...(providers || [])],
+  providers: [...(providers || [])],
     bootstrap: []
   })
   class AppModule implements DoBootstrap{
