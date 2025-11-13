@@ -1,0 +1,15 @@
+@if (showEodButton) {
+  <a 
+    [href]="eodOrderUrl" 
+    target="_blank"
+    rel="noopener noreferrer"
+    class="eod-order-link"
+  >
+    <button 
+      class="md-button md-primary md-raised md-cornered eod-button"
+      type="button"
+    >
+      {{ buttonText$ | async }}
+    </button>
+  </a>
+}

@@ -2,7 +2,7 @@ import { Injectable, Optional } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { forkJoin, map, Observable, catchError, of, shareReplay, tap, take, mergeMap, from } from 'rxjs';
 import { ApiResults, Person, ProvidersApiResponse, ProviderDetail } from './metagrid.models';
-import { providerLabels, PERSONS_TTL_MS, PERSONS_MAX_ENTRIES, Locale, METAGRID_DEBUG } from './metagrid.constants';
+import { providerLabels, PERSONS_TTL_MS, PERSONS_MAX_ENTRIES, Locale, METAGRID_DEBUG, HTTPS_ENFORCED_PROVIDERS, HTTPS_ENFORCED_DOMAINS } from './metagrid.constants';
 
 @Injectable()
 export class PersonService {
@@ -154,7 +154,12 @@ export class PersonService {
         existing.lastAccess = now;
         this.stats.hits++;
         if (METAGRID_DEBUG) {
-          console.log('[Metagrid API] Cache hit', { gnd, lang, ageMs: age });
+          console.log('[Metagrid API] Cache hit', { gnd, lang, ageMs: age, cacheKey });
+          existing.value$.pipe(take(1)).subscribe(persons => {
+            if (persons && persons.length > 0 && persons[0].resources && persons[0].resources.length > 0) {
+              console.log('[Metagrid API] Sample cached link:', persons[0].resources[0].link.uri);
+            }
+          });
         }
         return existing.value$;
       } else {
@@ -195,8 +200,12 @@ export class PersonService {
             }
             const slug = resource.provider?.slug || '';
             const label = this.getProviderLabel(slug, lang);
+            const normalizedUri = this.normalizeLink(slug, uri);
+            if (METAGRID_DEBUG && uri !== normalizedUri) {
+              console.log('[Metagrid] Normalized link', { slug, original: uri, normalized: normalizedUri });
+            }
             return {
-              link: { uri },
+              link: { uri: normalizedUri },
               metadata: {
                 first_name: resource.metadata?.first_name || '',
                 last_name: resource.metadata?.last_name || '',
@@ -292,4 +301,43 @@ export class PersonService {
   }
 
   // Removed unused handleError helper (was never referenced). Errors handled inline in pipes.
+
+  /**
+   * Normalizes external provider links before returning to the UI.
+   * Upgrades HTTP to HTTPS for configured providers (by slug) or domains (by URL pattern).
+   */
+  private normalizeLink(slug: string, uri: string): string {
+    if (!uri) return uri;
+    
+    // Check if already HTTPS
+    if (uri.startsWith('https://')) {
+      return uri;
+    }
+    
+    // Only process HTTP links
+    if (!uri.startsWith('http://')) {
+      return uri;
+    }
+    
+    // Strategy 1: Check by provider slug
+    if ((HTTPS_ENFORCED_PROVIDERS as readonly string[]).includes(slug)) {
+      if (METAGRID_DEBUG) {
+        console.log('[Metagrid] Upgrading to HTTPS (slug match)', { slug, original: uri });
+      }
+      return 'https://' + uri.substring('http://'.length);
+    }
+    
+    // Strategy 2: Check by domain pattern
+    const lowerUri = uri.toLowerCase();
+    for (const domain of HTTPS_ENFORCED_DOMAINS) {
+      if (lowerUri.includes('://' + domain + '/') || lowerUri.includes('://' + domain)) {
+        if (METAGRID_DEBUG) {
+          console.log('[Metagrid] Upgrading to HTTPS (domain match)', { slug, domain, original: uri });
+        }
+        return 'https://' + uri.substring('http://'.length);
+      }
+    }
+    
+    return uri;
+  }
 }

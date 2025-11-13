@@ -8,6 +8,7 @@ import {selectorComponentMap} from "./custom1-module/customComponentMappings";
 import {TranslateModule} from "@ngx-translate/core";
 import { CommonModule } from '@angular/common';
 import { MetagridComponent } from './metagrid/metagrid.component';
+import { EODComponent } from './eod/eod.component';
 import { AutoAssetSrcDirective } from './services/auto-asset-src.directive';
 
 export const AppModule = ({providers}: {providers:any}) => {
@@ -22,7 +23,8 @@ export const AppModule = ({providers}: {providers:any}) => {
       CommonModule,
       HttpClientModule,
       TranslateModule.forRoot({}),
-      MetagridComponent
+      MetagridComponent,
+      EODComponent
     ],
   providers: [...(providers || [])],
     bootstrap: []

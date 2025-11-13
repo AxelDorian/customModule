@@ -19,6 +19,12 @@ export const FIELD_RECORDID = 'recordid';
 // Default excluded providers
 export const DEFAULT_EXCLUDED_PROVIDERS = ['helveticat', 'histhub'] as const;
 
+// Providers for which returned HTTP links should be force-upgraded to HTTPS
+export const HTTPS_ENFORCED_PROVIDERS = ['sudoc'] as const;
+
+// Domain patterns that should always use HTTPS (regardless of provider slug)
+export const HTTPS_ENFORCED_DOMAINS = ['idref.fr', 'sudoc.fr', 'www.idref.fr', 'www.sudoc.fr'] as const;
+
 export const providerLabels: { [key: string]: string } = {
   'alfred-escher': 'Alfred Escher-Briefedition',
   'archprofs': 'Professeurs UNIL',

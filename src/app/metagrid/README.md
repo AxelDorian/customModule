@@ -15,6 +15,7 @@ The Metagrid component displays external provider links for bibliographic record
 - **Loading & Error States**: User-friendly feedback during data fetching
 - **Provider Filtering**: Configurable exclusion list for unwanted providers
 - **Security**: External links include `rel="noopener noreferrer"`
+ - **HTTPS Normalization**: Forces HTTPS for specific providers/domains (e.g., SUDOC/idref)
 
 ## Architecture
 
@@ -86,6 +87,29 @@ Modify the default exclusion list in `metagrid.constants.ts`:
 ```typescript
 export const DEFAULT_EXCLUDED_PROVIDERS = ['helveticat', 'histhub'] as const;
 ```
+
+### HTTPS Normalization
+
+Some providers historically return `http://` links. These are upgraded to `https://` automatically.
+
+Configure enforcement in `metagrid.constants.ts`:
+
+```ts
+// Enforce by provider slug
+export const HTTPS_ENFORCED_PROVIDERS = ['sudoc'] as const;
+
+// Enforce by domain pattern (host match, case-insensitive)
+export const HTTPS_ENFORCED_DOMAINS = [
+  'idref.fr',
+  'sudoc.fr',
+  'www.idref.fr',
+  'www.sudoc.fr'
+] as const;
+```
+
+Behavior:
+- If a resource link starts with `http://` and its provider slug or domain matches the lists above, it is rewritten to `https://...` before rendering.
+- Example: `http://www.idref.fr/027780112/id` → `https://www.idref.fr/027780112/id`.
 
 ### Cache Settings
 
@@ -217,6 +241,13 @@ npm test
 - Confirm provider has translation in supported languages
 
 ### Performance issues
+### Links still show HTTP instead of HTTPS
+- Deploy an updated build and perform a hard refresh (Ctrl+Shift+R) to avoid cached bundles.
+- Ensure the record detail page actually loads the Metagrid component (needs GND in `lds50`).
+- Temporarily set `METAGRID_DEBUG = true` to see normalization logs such as `[Metagrid] Upgrading to HTTPS (domain match)`.
+- Confirm the provider slug (`sudoc`) or domain (`idref.fr`, `sudoc.fr`) is listed in the enforcement constants.
+- If the issue persists, clear PersonService cache at runtime or wait for TTL to expire; cached results may contain old URLs.
+
 - Review cache configuration (increase `MAX_ENTRIES`)
 - Check network tab for redundant API calls
 - Enable pre-warming for common queries
@@ -274,6 +305,13 @@ Potential improvements based on user feedback:
 4. **Skeleton UI**: Replace spinner with skeleton placeholders
 5. **Analytics**: Track link click rates per provider
 6. **A11y Improvements**: Enhanced screen reader announcements
+
+## Changelog
+
+- 2025-11-13
+  - Add HTTPS normalization for SUDOC/idref links (http → https)
+  - Introduce `HTTPS_ENFORCED_PROVIDERS` and `HTTPS_ENFORCED_DOMAINS` config
+  - Update documentation: configuration, troubleshooting, and features
 
 ## Contributing
 
