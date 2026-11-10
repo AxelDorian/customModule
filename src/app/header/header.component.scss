@@ -1,5 +1,12 @@
 /* Main landing page */
-.main-landing-page {
+:host {
+  display: block;
+  width: 100%;
+}
+
+.custom-header-container {
+  display: flex;
+  flex-direction: column;
   width: 100%;
 }
 
@@ -10,11 +17,18 @@
   align-items: center;
   padding: 20px 0;
   background: #fff;
-  border-bottom: 4px solid #dc0018;
   max-width: 1440px;
   margin: 0 auto;
   box-sizing: border-box;
-  width: 100%;
+  width: calc(100% - 5rem);
+}
+
+.header-accent {
+  width: calc(100% - 5rem);
+  max-width: 1440px;
+  height: 4px;
+  background-color: #dc0018;
+  margin: 0 auto;
 }
 
 /* Utility classes */

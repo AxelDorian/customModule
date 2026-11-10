@@ -6,6 +6,7 @@ require('dotenv').config({ path: './build-settings.env' });
 const distPath = path.join(__dirname, 'dist', 'custom-module');
 const targetPath = path.join(__dirname, 'dist', `${process.env.INST_ID}-${process.env.VIEW_ID}`);
 const zipPath = path.join(__dirname, 'dist', `${process.env.INST_ID}-${process.env.VIEW_ID}.zip`);
+const viewAssetDirectories = ['bsg', 'helveticall', 'helveticat', 'music', 'posters', 'swissbook'];
 
 function removeDirectory(directory, callback) {
     fs.rm(directory, { recursive: true, force: true }, callback);
@@ -38,7 +39,51 @@ function renameAndArchive() {
         });
 
         archive.pipe(output);
-        archive.directory(targetPath, path.basename(targetPath)); // This ensures the directory itself is included
+        const excludedViewAssets = viewAssetDirectories
+            .filter((view) => view !== process.env.ADDON_NAME)
+            .map((view) => `assets/${view}`);
+        const selectedViewAssets = `assets/${process.env.ADDON_NAME}`;
+        archive.directory(targetPath, path.basename(targetPath), (entry) => {
+            let entryPath = entry.name.split(path.sep).join('/');
+            const entryName = path.basename(entryPath).toLowerCase();
+            const isLoadingAnimation = entryPath.toLowerCase() ===
+                `${selectedViewAssets}/images/loadinganimations/loadinganimationjson.json`.toLowerCase();
+            if (
+                entryName === '.gitkeep' ||
+                (path.extname(entryName) === '.json' && !isLoadingAnimation) ||
+                entryName === 'header.html' ||
+                /^header_[a-z]{2}\.html$/.test(entryName)
+            ) {
+                return false;
+            }
+            if (excludedViewAssets.some((viewPath) => entryPath === viewPath || entryPath.startsWith(`${viewPath}/`))) {
+                return false;
+            }
+
+            if (entryPath.startsWith(`${selectedViewAssets}/`)) {
+                entry.name = `assets/${entryPath.slice(selectedViewAssets.length + 1)}`;
+                return entry;
+            }
+            if (entryPath === selectedViewAssets) {
+                return false;
+            }
+
+            const assetsPrefix = 'assets/';
+            if (entryPath.startsWith(assetsPrefix)) {
+                const relativeAssetPath = entryPath.slice(assetsPrefix.length);
+                const selectedViewAssetPath = path.join(
+                    targetPath,
+                    'assets',
+                    process.env.ADDON_NAME,
+                    ...relativeAssetPath.split('/')
+                );
+                if (fs.existsSync(selectedViewAssetPath) && fs.statSync(selectedViewAssetPath).isFile()) {
+                    return false;
+                }
+            }
+
+            return entry;
+        });
         archive.finalize();
     });
 }

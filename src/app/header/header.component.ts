@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
+import { AssetBaseService } from '../services/asset-base.service';
 
 interface HeaderContent {
   first: string;
@@ -12,7 +13,6 @@ interface HeaderContent {
 interface HeaderConfig {
   baseUrl: string;
   vid: string;
-  logoPath: string;
   externalLinks: Record<string, string>;
   headerLinks: Record<string, HeaderContent>;
 }
@@ -21,7 +21,6 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
   helveticat: {
     baseUrl: 'https://nb-helveticat.primo.exlibrisgroup.com/nde/home',
     vid: '41SNL_51_INST:helveticat_nde',
-    logoPath: 'custom/41SNL_51_INST-helveticat_nde/assets/images/library-logo.png',
     externalLinks: {
       de: 'https://www.nb.admin.ch/snl/de/home.html',
       fr: 'https://www.nb.admin.ch/snl/fr/home.html',
@@ -38,7 +37,6 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
   helveticall: {
     baseUrl: 'https://nb-helveticat.primo.exlibrisgroup.com/nde/home',
     vid: '41SNL_51_INST:helveticall_nde',
-    logoPath: 'custom/41SNL_51_INST-helveticall_nde/assets/images/library-logo.png',
     externalLinks: {
       de: 'https://www.nb.admin.ch/snl/de/home.html',
       fr: 'https://www.nb.admin.ch/snl/fr/home.html',
@@ -55,7 +53,6 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
   swissbook: {
     baseUrl: 'https://nb-helveticat.primo.exlibrisgroup.com/nde/home',
     vid: '41SNL_51_INST:swissbook_nde',
-    logoPath: 'custom/41SNL_51_INST-swissbook_nde/assets/images/library-logo.png',
     externalLinks: {
       de: 'https://www.nb.admin.ch/snl/de/home.html',
       fr: 'https://www.nb.admin.ch/snl/fr/home.html',
@@ -72,7 +69,6 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
   music: {
     baseUrl: 'https://nb-helveticat.primo.exlibrisgroup.com/nde/home',
     vid: '41SNL_51_INST:music_nde',
-    logoPath: 'custom/41SNL_51_INST-music_nde/assets/images/library-logo.png',
     externalLinks: {
       de: 'https://www.nb.admin.ch/snl/de/home.html',
       fr: 'https://www.nb.admin.ch/snl/fr/home.html',
@@ -89,7 +85,6 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
   bsg: {
     baseUrl: 'https://nb-bsg.primo.exlibrisgroup.com/nde/home',
     vid: '41SNL_54_INST:bsg_nde',
-    logoPath: 'custom/41SNL_54_INST-bsg_nde/assets/images/library-logo.png',
     externalLinks: {
       de: 'https://www.nb.admin.ch/snl/de/home.html',
       fr: 'https://www.nb.admin.ch/snl/fr/home.html',
@@ -106,7 +101,6 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
   posters: {
     baseUrl: 'https://nb-posters.primo.exlibrisgroup.com/nde/home',
     vid: '41SNL_53_INST:posters_nde',
-    logoPath: 'custom/41SNL_53_INST-posters_nde/assets/images/library-logo.png',
     externalLinks: {
       de: 'https://www.nb.admin.ch/snl/de/home.html',
       fr: 'https://www.nb.admin.ch/snl/fr/home.html',
@@ -114,10 +108,10 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
       en: 'https://www.nb.admin.ch/snl/en/home.html'
     },
     headerLinks: {
-      de: { first: 'Posters', second: 'Schweizer Plakatsammlungen', logoAlt: 'Posters logo' },
-      fr: { first: 'Posters', second: 'Collections suisses d\'affiches', logoAlt: 'Posters logo' },
-      it: { first: 'Posters', second: 'Collezioni svizzere di manifesti', logoAlt: 'Posters logo' },
-      en: { first: 'Posters', second: 'Swiss Poster Collections', logoAlt: 'Posters logo' }
+      de: { first: 'Schweizer Plakatsammlungen', second: 'Schweizerische Nationalbibliothek NB', logoAlt: 'Swiss Poster Collections logo' },
+      fr: { first: 'Collections suisses d\'affiches', second: 'Bibliothèque nationale suisse BN', logoAlt: 'Swiss Poster Collections logo' },
+      it: { first: 'Collezioni svizzere di manifesti', second: 'Biblioteca nazionale svizzera BN', logoAlt: 'Swiss Poster Collections logo' },
+      en: { first: 'Swiss Poster Collections', second: 'Swiss National Library NL', logoAlt: 'Swiss Poster Collections logo' }
     }
   }
 };
@@ -135,7 +129,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private readonly configName = this.getViewName();
   private readonly config = HEADER_CONFIGS[this.configName] ?? HEADER_CONFIGS['helveticat'];
 
-  constructor(private translate: TranslateService) {}
+  constructor(
+    private translate: TranslateService,
+    private assetBaseService: AssetBaseService
+  ) {}
 
   ngOnInit(): void {
     this.currentLang = this.translate.currentLang || this.translate.defaultLang || 'en';
@@ -172,7 +169,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   getLogoPath(): string {
-    return this.config.logoPath;
+    return this.assetBaseService.resolveAssetUrl('assets/images/library-logo.png');
   }
 
   getExternalLink(): string {

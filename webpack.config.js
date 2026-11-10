@@ -61,7 +61,7 @@ module.exports = {
         name: "posters",
         filename: "remoteEntry.js",
         exposes: {
-            './posters': './src/bootstrapposters.ts',
+            './custom-module': './src/bootstrapposters.ts',
         },
 
         // For hosts (please adjust)

@@ -1,7 +1,7 @@
+/* header */
 
-/* Header  */
 .custom-search-bar-container .background-overlay {
-background-color: #5e5e5eba !important;
+  background-color: #5e5e5e63 !important;
 }
   
 .main-landing-page {
@@ -14,49 +14,210 @@ nde-logo.grid-item {
   display: none;
 }
 
-/* Topbar */
+/* topbar */
 a.main-manu-label.text-uppercase.display-flex.basic-button.mdc-button.mat-mdc-button.selected-page.mat-unthemed.mat-mdc-button-base.ng-star-inserted {
   text-decoration: none;
 }
 
-.top-bar-background-image {
-  background-position: top !important;
-}
+/* main menu */
 
-/* Main menu */
-
+@media (min-width: 1280px) {
+    .header-container {
+        width: clamp(1088px, 75%, 1368px);
+        margin: 0 auto !important;
+    }
+  }
 span.mdc-button__label {
   text-decoration: none; /* Pas de soulignement par défaut */
   text-transform: none;
-/*   color: #333; /* Couleur de texte de base */
   transition: all 0.3s ease; /* Transition fluide pour les changements d'état */
 }
 
-/* Style du lien lorsqu'on passe la souris dessus */
+/* link over */
 span.mdc-button__label:hover {
-  text-decoration: underline; /* Souligner au survol */
+  text-decoration: underline;
   text-transform: none;
-  color: #069; /* Change la couleur du texte au survol */
-  background-color: #f0f0f0; /* Ajoute un fond léger au survol */
-  transform: scale(1.05); /* Agrandit légèrement le lien au survol */
+  color: #069;
+  background-color: #f0f0f0;
+  transform: scale(1.05);
 }
 
-/* Search container */
-
+/* search container */
 .custom-search-bar-container {
-    height: 12rem !important;
+  height: 12rem !important;
 }
 
 .custom-search-bar-container h2 {
-    font-size: 3rem !important;
+  font-size: 2rem !important;
 }
 
-.nde-source-record h1 {
-    font-size: 3rem !important;
+/* welcome button styles */
+.welcome-btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  background-color: var(--sys-primary);
+  color: var(--whiteText);
+  font-weight: 500;
+  font-size: 1.125rem;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  margin-top: 1rem;
 }
 
-/* Main Body */
+.welcome-btn:hover {
+  background-color: var(--sys-primary-hover, var(--sys-primary));
+  filter: brightness(1.1);
+}
 
+.welcome-btn:focus {
+  outline: 2px solid var(--sys-primary);
+  outline-offset: 2px;
+}
+
+/* collection discovery page */
+
+/* hide lobby header */
+nde-collection-discovery-lobby-header {
+  display: none;
+}
+
+/* breadcrumb link color */
+.white-text .collection-path-container span,
+.white-text .collection-path-container a,
+a.collection-path {
+  color: #b51a57 !important;
+}
+
+/* header title styling */
+.collection-discovery-header .header-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #b51a57 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: normal;
+  word-break: break-word;
+}
+
+/* remove all background layers and overlays */
+.collection-discovery-header .background-image,
+.collection-discovery-header .overlay,
+.collection-discovery-header .background-overlay,
+.collection-discovery-header .prm-overlay,
+.collection-discovery-header::before,
+.collection-discovery-header::after {
+  display: none !important;
+  background: none !important;
+  content: none !important;
+}
+
+/* remove box-shadow and background */
+.collection-discovery-header {
+  background: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important; /* top-align */
+  align-items: flex-start !important;   /* left-align */
+  gap: 0 !important;
+  padding: 0.5rem 0 !important;       /* top/bottom padding */
+  min-height: auto !important;
+  height: auto !important;
+  color: #000 !important;         /* default text color */
+}
+
+/* inner content wrapper with left margin */
+.collection-discovery-header .content {
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: left;
+  padding-left: 115px !important;     /* fixed left margin */
+}
+
+/* Compact spacing for children */
+.collection-discovery-header .content > * {
+  margin: 0.25rem 0 !important;       /* optional vertical spacing */
+}
+
+/* collection discovery main lobby */
+.collection-grid-card .grid-collection-properties .collection-title {
+  word-break: break-word !important;
+}
+
+/* thumbnails and layout */
+.collection-discovery-thumbnail-container {
+  display: flex;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.collection-discovery-thumbnail-container img {
+  height: 100% !important;
+  width: auto !important;
+  object-fit: cover;
+}
+
+/* hide 1st image */
+.collection-discovery-thumbnail-container img:nth-of-type(1) {
+  display: none;
+}
+
+/* flex display images 2–4 */
+.collection-discovery-thumbnail-container img:nth-of-type(n+2):nth-of-type(-n+4) {
+  flex: 1 1 0;
+  max-width: calc((100% - 1rem)/3);
+}
+
+/* hide collection icon */
+mat-icon.collection-icon.grey-icon-color-no-stroke {
+  display: none !important;
+}
+
+/* browse Page */
+
+.general-search-header-background {
+  position: relative;
+  height: 12rem !important;
+  overflow: hidden;
+  background-image: none !important; /* hide inline background */
+}
+
+/* background image */
+.general-search-header-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://nb-posters.primo.exlibrisgroup.com/nde/custom/41SNL_53_INST-posters_nde/assets/homepage/homepage_background.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* semi-transparent overlay */
+.general-search-header-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #5e5e5e63;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* header content above everything */
+.general-search-header-background section {
+  position: relative;
+  z-index: 3;
+}
+
+/* main body */
 .main-landing-page .welcome-announcements-container .welcome  {
   padding-left: 0.5rem;
   padding-right: 0.5rem;
@@ -64,56 +225,67 @@ span.mdc-button__label:hover {
 
 @media (max-width: 768px) {
   .home-page-container[_ngcontent-ng-c742759394].ng-star-inserted {
-    margin-top: 1rem;
+  margin-top: 1rem;
   }
 }
 
-/* Style initial du lien pour SNL link */
+/* SNL link */
 #SNL_link {
-  text-decoration: none; /* Pas de soulignement par défaut */
-  color: #069; /* Couleur de texte de base */
-  background-color: white; /* Fond blanc */
-  padding-block: 0; /* Retire l'espacement vertical par défaut (haut et bas) */
-  padding-inline: 0; /* Retire l'espacement horizontal par défaut (gauche et droite) */
-  /* font-size: 16px; /* Taille de police */
-  /* font-family: Arial, sans-serif; /* Choix de police */
-  /* font-weight: 600; /* Poids de la police */
-  /* border-radius: 4px; /* Bords arrondis */ 
-  transition: all 0.3s ease; /* Transition fluide pour les changements d'état */
+  text-decoration: none;
+  color: #069;
+  background-color: white;
+  padding-block: 0;
+  padding-inline: 0;
+  transition: all 0.3s ease;
 }
 
+.SNL_link {
+  text-decoration: none !important;
+  color: #069 !important;
+  background-color: white !important;
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+  transition: all 0.3s ease;
+}
 
-/* Style du lien lorsqu'on passe la souris dessus */
-#SNL_link:hover {
-  text-decoration: underline; /* Souligner au survol */
-  color: #069; /* Change la couleur du texte au survol */
-  /* background-color: #f0f0f0; /* Ajoute un fond léger au survol */
-  /* transform: scale(1.05); /* Agrandit légèrement le lien au survol */
+.SNL_link_1 {
+  text-decoration: none !important;
+  color: #069 !important;
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+  transition: all 0.3s ease;
 }
 
 #SNL_link_1 {
-  text-decoration: none; /* Pas de soulignement par défaut */
-  color: #069; /* Couleur de texte de base */
-  /* background-color: white; /* Fond blanc */ 
-  padding-block: 0; /* Retire l'espacement vertical par défaut (haut et bas) */
-  padding-inline: 0; /* Retire l'espacement horizontal par défaut (gauche et droite) */
-  /* font-size: 16px; /* Taille de police */ 
-  /* font-family: Arial, sans-serif; /* Choix de police */ 
-  /* font-weight: 600; /* Poids de la police */ 
-  /* border-radius: 4px; /* Bords arrondis */ 
-  transition: all 0.3s ease; /* Transition fluide pour les changements d'état */
+  text-decoration: none;
+  color: #069;
+  padding-block: 0;
+  padding-inline: 0;
+  transition: all 0.3s ease;
 }
 
+/* SNL link over */
+#SNL_link:hover {
+  text-decoration: underline;
+  color: #069;
+}
 
-/* Style du lien lorsqu'on passe la souris dessus */
 #SNL_link_1:hover {
-  text-decoration: underline; /* Souligner au survol */
-  color: #069; /* Change la couleur du texte au survol */
-  /* background-color: #f0f0f0; /* Ajoute un fond léger au survol */
-  /* transform: scale(1.05); /* Agrandit légèrement le lien au survol */
+  text-decoration: underline;
+  color: #069;
 }
 
-/* Link menu */
+.SNL_link:hover {
+  text-decoration: underline !important;
+  color: #069 !important;
+}
+
+.SNL_link_1:hover {
+  text-decoration: underline !important;
+  color: #069 !important;
+}
+
+/* link menu */
 
 @media (max-width: 768px) {
   .menu-container.width-100 {
@@ -121,99 +293,94 @@ span.mdc-button__label:hover {
   }
 }
 
-/* Style initial du lien sous listitem" */
 #Opening_hours_link, #FAQ_link, #Ask_a_librarian_link, #Search_tips_link, #Study_room_link {
-  text-decoration: none; /* Pas de soulignement par défaut */
-  color: #333; /* Couleur de texte de base */
-  /* font-size: 16px; /* Taille de police */
-  /* font-family: Arial, sans-serif; /* Choix de police */ 
-  /* font-weight: 600; /* Poids de la police */
-  padding: 5px 10px; /* Ajout d'un peu d'espace autour du lien */
-  border-radius: 4px; /* Bords arrondis */
-  transition: all 0.3s ease; /* Transition fluide pour les changements d'état */
+  text-decoration: none;
+  color: #333;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
 }
 
-/* Style du lien lorsqu'on passe la souris dessus */
 #Opening_hours_link:hover, #FAQ_link:hover, #Ask_a_librarian_link:hover, #Search_tips_link:hover, #Study_room_link:hover {
-  text-decoration: underline; /* Souligner au survol */
-  color: #069; /* Change la couleur du texte au survol */
-  background-color: #f0f0f0; /* Ajoute un fond léger au survol */
-  transform: scale(1.05); /* Agrandit légèrement le lien au survol */
+  text-decoration: underline; 
+  color: #069;
+  background-color: #f0f0f0;
+  transform: scale(1.05);
 }
 
-/* Style pour un focus (utile pour l'accessibilité) */
 #Opening_hours_link:focus, #FAQ_link:focus, #Ask_a_librarian_link:focus, #Search_tips_link:focus, #Study_room_link:focus {
-  outline: 2px solid #069; /* Ajoute une bordure bleue autour du lien lors du focus */
-  outline-offset: 2px; /* Décale légèrement la bordure */
+  outline: 2px solid #069;
+  outline-offset: 2px;
 }
 
-/* Optionnel : Style pour les liens visités */
 #Opening_hours_link:visited, #FAQ_link:visited, #Ask_a_librarian_link:visited, #Search_tips_link:visited, #Study_room_link:visited {
-  color: #6c757d; /* Changer la couleur une fois que le lien a été visité */
+  color: #6c757d;
 }
 
-/* Full Display */
+/* full display*/
 
-/*Alma Viewer
+/* Alma Viewer
 #alma-viewer-content {
-    display: none;
+  display: none;
 }*/
 
-/*Request Title Level */
+/* request title level */
 #nde\.request\.title {
-    display: none;
+  display: none;
 }
 
 /* hidden features */
 
+/* hide login */
+nde-user-area {
+    display: none !important;
+}
+
+.mat-mdc-snack-bar-handset, .mat-mdc-snack-bar-container, .mat-mdc-snack-bar-label
+Specificity: (0,1,0)
+ {
+    display: none ! important;
+    flex: 1 1 auto;
+}
+.mat-mdc-snack-bar-container {
+    display: none ! important;
+}
+ /* sign-in popup 
+.cdk-overlay-container {
+    display: none ! important;
+}
+*/
+
+nde-location-items-container {
+    display: none;
+}
+
+/* hide browseshelf */
 div#brief\.results\.tabs\.browseshelf {
   display: none;
 }
 
-/* Hide browse search main container */
+/* hide browse search main container */
 div[data-qa="browsesearch-main"] {
   display: none !important;
 }
 
-/*Source Record */
-nde-source-record h1 {
-    display:none;
-}
+/* language selector - horizontal display */
 
-/*ILL Form Request */
-.mat-internal-form-field {
-    align-items: self-start !important;
-    vertical-align: middle;
-}
-
-/* Mobile specific adjustments */
-@media (max-width: 768px) {
-  .main-menu-container .main-menu-label {
-    font-size: 0.875rem;
-    padding: 4px 8px;
-  }
-}
-
-/* div#nde\.request\.title {
-  display: none;
-} */
-
-/* Language Selector - Horizontal Display */
-
-/* Hide the dropdown button/trigger */
+/* hide the dropdown button/trigger */
 nde-language-selector-presenter .custom-lang-dropdown button,
 nde-language-selector-presenter .custom-lang-dropdown .dropdown-trigger {
   display: none !important;
 }
 
-/* Hide any native Primo language selector that might conflict with our custom component */
+/* hide any native Primo language selector that might conflict with our custom component */
 prm-language-selector,
 .language-selector-dropdown,
 .primo-language-selector {
   display: none !important;
 }
 
-/* Hide any language icons that might appear from Primo's native components */
+/* hide any language icons that might appear from Primo's native components */
 nde-language-selector-presenter .language-icon,
 nde-language-selector-presenter .custom-lang-dropdown .language-icon,
 nde-language-selector-presenter prm-icon[icon-type="language"],
@@ -275,70 +442,77 @@ nde-language-selector-presenter .language-button.active {
   color: #fff !important;
 }
 
-/* Mobile responsive styles for horizontal language selector */
+/* mobile specific adjustments */
 @media (max-width: 768px) {
-  /* Ensure native Primo language selectors are completely hidden on mobile */
+  .main-menu-container .main-menu-label {
+  font-size: 0.875rem;
+  padding: 4px 8px;
+  }
+}
+
+/* mobile responsive styles for horizontal language selector */
+@media (max-width: 768px) {
   prm-language-selector,
   .language-selector-dropdown,
   .primo-language-selector {
-    display: none !important;
+  display: none !important;
   }
 
-  /* Hide ALL possible language icons on mobile devices with maximum specificity */
-  nde-language-selector-presenter * prm-icon,
-  nde-language-selector-presenter * .material-icons,
-  nde-language-selector-presenter * .mat-icon,
-  nde-language-selector-presenter * svg,
-  nde-language-selector-presenter * .icon,
-  nde-language-selector-presenter prm-icon,
-  nde-language-selector-presenter .material-icons,
-  nde-language-selector-presenter .mat-icon,
-  nde-language-selector-presenter svg,
-  nde-language-selector-presenter .icon,
-  nde-language-selector-presenter .language-icon,
-  nde-language-selector-presenter [class*="icon"],
-  nde-language-selector-presenter [class*="Icon"],
-  nde-language-selector-presenter .language-button prm-icon,
-  nde-language-selector-presenter .language-button .material-icons,
-  nde-language-selector-presenter .language-button svg,
-  nde-language-selector-presenter .language-list prm-icon,
-  nde-language-selector-presenter .language-list .material-icons,
-  nde-language-selector-presenter .language-list svg {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    width: 0 !important;
-    height: 0 !important;
-    position: absolute !important;
-    left: -9999px !important;
+/* Hide ALL possible language icons on mobile devices with maximum specificity */
+nde-language-selector-presenter * prm-icon,
+nde-language-selector-presenter * .material-icons,
+nde-language-selector-presenter * .mat-icon,
+nde-language-selector-presenter * svg,
+nde-language-selector-presenter * .icon,
+nde-language-selector-presenter prm-icon,
+nde-language-selector-presenter .material-icons,
+nde-language-selector-presenter .mat-icon,
+nde-language-selector-presenter svg,
+nde-language-selector-presenter .icon,
+nde-language-selector-presenter .language-icon,
+nde-language-selector-presenter [class*="icon"],
+nde-language-selector-presenter [class*="Icon"],
+nde-language-selector-presenter .language-button prm-icon,
+nde-language-selector-presenter .language-button .material-icons,
+nde-language-selector-presenter .language-button svg,
+nde-language-selector-presenter .language-list prm-icon,
+nde-language-selector-presenter .language-list .material-icons,
+nde-language-selector-presenter .language-list svg {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
   }
 
-  /* Mobile styling for our custom language selector */
-  nde-language-selector-presenter .language-button {
-    min-width: 2.5em !important;
-    padding: 8px 6px !important;
-    font-size: 13px !important;
-    border-radius: 4px !important;
+/* mobile styling for our custom language selector */
+nde-language-selector-presenter .language-button {
+  min-width: 2.5em !important;
+  padding: 8px 6px !important;
+  font-size: 13px !important;
+  border-radius: 4px !important;
   }
 
-  /* Add gap between language items for better touch experience */
-  nde-language-selector-presenter .language-list {
-    gap: 2px !important;
-    justify-content: center !important;
-    flex-wrap: wrap !important;
+/* add gap between language items for better touch experience */
+nde-language-selector-presenter .language-list {
+  gap: 2px !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
   }
 }
 
 @media (max-width: 480px) {
-  /* Further optimize for small screens */
+/* Further optimize for small screens */
   nde-language-selector-presenter .language-button {
-    min-width: 2.2em !important;
-    padding: 6px 4px !important;
-    font-size: 12px !important;
+  min-width: 2.2em !important;
+  padding: 6px 4px !important;
+  font-size: 12px !important;
   }
 
-  /* Increase gap for very small screens */
+/* Increase gap for very small screens */
   nde-language-selector-presenter .language-list {
-    gap: 3px !important;
+  gap: 3px !important;
   }
 }
