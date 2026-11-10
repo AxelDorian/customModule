@@ -1,2 +1,2 @@
-import('./bootstraphelveticat')
+import('./bootstrapposters')
 	.catch(err => console.error(err));
