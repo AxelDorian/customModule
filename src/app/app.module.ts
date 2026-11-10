@@ -1,4 +1,4 @@
-import {ApplicationRef, DoBootstrap, Injector, ModuleWithProviders, NgModule, Optional} from '@angular/core';
+import {ApplicationRef, DoBootstrap, Injector, NgModule, Optional} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
 import {AppComponent} from './app.component';
@@ -7,16 +7,20 @@ import {Router} from "@angular/router";
 import {selectorComponentMap} from "./custom1-module/customComponentMappings";
 import {TranslateModule} from "@ngx-translate/core";
 import { CommonModule } from '@angular/common';
+import { AutoAssetSrcDirective } from './services/auto-asset-src.directive';
+import {SHELL_ROUTER} from "./injection-tokens";
 import { MetagridComponent } from './metagrid/metagrid.component';
 import { EODComponent } from './eod/eod.component';
 import { ExternalSearchComponent } from './external-search/external-search.component';
 import { NoResultsComponent } from './no-results/no-results.component';
 
-export const AppModule = ({providers}: {providers:any}) => {
+export const AppModule = ({providers, shellRouter}: {providers:any, shellRouter: Router}) => {
   @NgModule({
     declarations: [
-    AppComponent
+      AppComponent,
+      AutoAssetSrcDirective
     ],
+    exports: [AutoAssetSrcDirective],
     imports: [
       BrowserModule,
       CommonModule,
@@ -27,7 +31,7 @@ export const AppModule = ({providers}: {providers:any}) => {
       ExternalSearchComponent,
       NoResultsComponent
     ],
-  providers: [...(providers || [])],
+    providers: [...(providers || []), {provide: SHELL_ROUTER, useValue: shellRouter}],
     bootstrap: []
   })
   class AppModule implements DoBootstrap{
@@ -63,4 +67,3 @@ export const AppModule = ({providers}: {providers:any}) => {
   }
   return AppModule
 }
-

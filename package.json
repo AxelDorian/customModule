@@ -44,7 +44,7 @@
     "dotenv": "^16.4.5",
     "rxjs": "~7.8.0",
     "tslib": "^2.4.1",
-    "zone.js": "^0.14.10"
+    "zone.js": "~0.14.10"
   },
   "devDependencies": {
     "@angular-architects/module-federation-tools": "^19.0.1",
@@ -64,5 +64,11 @@
     "webpack": "^5.88.2",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^4.15.1"
+  },
+  "allowScripts": {
+    "lmdb@3.0.13": true,
+    "msgpackr-extract@3.0.3": true,
+    "esbuild@0.21.5": true,
+    "esbuild@0.23.0": true
   }
 }
