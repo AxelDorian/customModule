@@ -42,9 +42,13 @@ testem.log
 Thumbs.db
 
 # Generated build files
-/dist
+/dist/
+/dist/**/*.zip
+*.zip
+*.log
 /src/bootstrap*.ts
 /src/app/state/asset-base.generated.ts
 /src/**/*.generated.ts
 /src/**/*.map
+/src/**/*.tmp
 
