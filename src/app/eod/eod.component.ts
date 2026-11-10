@@ -1,6 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { TranslationHelperService } from '../metagrid/translation-helper.service';
 import {
   EOD_DEBUG,
@@ -52,13 +52,14 @@ interface HostComponent {
   templateUrl: './eod.component.html',
   styleUrl: './eod.component.scss'
 })
-export class EODComponent implements OnInit {
+export class EODComponent implements OnInit, OnDestroy {
   @Input() hostComponent: HostComponent = {};
 
   showEodButton = false;
   sysno = '';
   eodOrderUrl = '';
   buttonText$!: Observable<string>;
+  private langChangeSubscription?: Subscription;
 
   constructor(private i18n: TranslationHelperService) {}
 
@@ -67,13 +68,20 @@ export class EODComponent implements OnInit {
       console.log('[EOD] Component initialized', { hostComponent: this.hostComponent });
     }
     
-    this.buttonText$ = this.i18n.getI18nText('nui.customizing.eodbutton', {
-      en: 'Order a digital copy',
-      de: 'Eine elektronische Kopie bestellen',
-      fr: 'Commander une copie électronique',
-      it: 'Ordinare una copia elettronica'
-    });
+    this.updateButtonText();
     this.initializeEodButton();
+
+    // Subscribe to language changes
+    this.langChangeSubscription = this.i18n.onLangChange$.subscribe(() => {
+      this.updateButtonText();
+    });
+  }
+
+  ngOnDestroy(): void {
+    // Unsubscribe from language changes
+    if (this.langChangeSubscription) {
+      this.langChangeSubscription.unsubscribe();
+    }
   }
 
   private initializeEodButton(): void {
@@ -121,6 +129,15 @@ export class EODComponent implements OnInit {
 
   private getFieldValue(field: string[] | undefined): string {
     return field && field.length > 0 ? field[0] : '';
+  }
+
+  private updateButtonText(): void {
+    this.buttonText$ = this.i18n.getI18nText('nui.customizing.eodbutton', {
+      en: 'Order a digital copy',
+      de: 'Eine elektronische Kopie bestellen',
+      fr: 'Commander une copie électronique',
+      it: 'Ordinare una copia elettronica'
+    });
   }
 }
          

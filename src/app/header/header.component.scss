@@ -1,0 +1,121 @@
+/* Main landing page */
+.main-landing-page {
+  width: 100%;
+}
+
+/* Header styles */
+.header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px 0;
+  background: #fff;
+  border-bottom: 4px solid #dc0018;
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Utility classes */
+.display-flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-layout-center-center {
+  justify-content: center;
+  align-items: center;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.align-start {
+  align-items: flex-start;
+}
+
+.width-100 {
+  width: 100%;
+}
+
+/* Header links */
+.header-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-left: 1em;
+}
+
+.logo-column {
+  flex: 0 0 auto;
+  max-width: 252px;
+  margin: 0;
+  padding-right: 2em;
+  border-right: 1px solid #e5e5e5;
+  align-items: center;
+}
+
+.logo-column img {
+  max-width: 252px;
+  max-height: 50px;
+  height: auto;
+  display: block;
+}
+
+.links-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 1em;
+  gap: 5px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.header-first-link {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+  max-width: 310px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.header-second-link {
+  font-size: 15px;
+  color: #666;
+  text-decoration: none;
+}
+
+.header-first-link:hover,
+.header-second-link:hover {
+  text-decoration: underline;
+  color: #069;
+}
+
+/* General link styles for header links */
+.header-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+}
+
+.header-links a:hover {
+  text-decoration: underline;
+  color: #069;
+}

@@ -1,0 +1,57 @@
+@if (shouldRender && primoHasResults && queries.length > 0) {
+  <div class="external-search-container">
+    <div 
+      class="external-search-header" 
+      (click)="toggleExpanded()"
+      (keydown)="onKeyDown($event)"
+      tabindex="0"
+      role="button"
+      [attr.aria-expanded]="isExpanded"
+      [attr.aria-label]="title + (isExpanded ? ' - Collapse' : ' - Expand')">
+      <h3 class="external-search-title">{{ title }}</h3>
+      <span 
+        class="external-search-toggle"
+        aria-hidden="true">
+        @if (isExpanded) {
+          <svg width="100%" height="100%" viewBox="0 0 16 16" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <path d="M0 8H16" stroke-width="2"></path>
+          </svg>
+        } @else {
+          <svg width="100%" height="100%" viewBox="0 0 16 16" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <path d="M8 0L8 16" stroke-width="2"></path>
+            <path d="M0 8H16" stroke-width="2"></path>
+          </svg>
+        }
+      </span>
+    </div>
+    @if (isExpanded) {
+      <div class="external-search-targets">
+        @for (target of searchTargets; track trackByName($index, target)) {
+          <div class="external-search-item">
+            <a 
+              [href]="buildSearchUrl(target)" 
+              class="external-search-logo-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              [title]="target.alt"
+              (click)="trackClick(target.name)">
+              <img 
+                [src]="resolveImageUrl(target.img)" 
+                [alt]="target.alt"
+                class="external-search-logo"
+                loading="lazy" />
+            </a>
+            <a 
+              [href]="buildSearchUrl(target)" 
+              class="external-search-name-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              (click)="trackClick(target.name)">
+              {{ target.name }}
+            </a>
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

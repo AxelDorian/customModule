@@ -1,0 +1,17 @@
+<div class="horizontal-language-selector" role="navigation" aria-label="Language selection">
+  <ul class="language-list" role="list">
+    @for (language of languages; track language) {
+      <li role="listitem">
+        <button
+          type="button"
+          class="language-button"
+          [class.active]="isSelected(language)"
+          [attr.aria-current]="isSelected(language) ? 'true' : null"
+          [attr.aria-label]="'Switch to ' + language.toUpperCase()"
+          (click)="changeLanguage(language)">
+          {{ language.toUpperCase() }}
+        </button>
+      </li>
+    }
+  </ul>
+</div>

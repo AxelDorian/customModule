@@ -12,3 +12,15 @@ $theme: mat.m2-define-light-theme((
 ));
 
 @include mat.all-component-themes($theme);
+
+/* Move NDE user area into custom header placeholder */
+custom-header .header-user-area-placeholder {
+  position: relative;
+}
+
+/* Try to capture and reposition user area if it exists */
+nde-user-area {
+  // User area styling will be handled by NDE
+  display: flex;
+  align-items: center;
+}

@@ -8,6 +8,14 @@ import { Observable, of, map } from 'rxjs';
  */
 @Injectable()
 export class TranslationHelperService {
+  /**
+   * Observable that emits when the language changes.
+   * Components can subscribe to this to reactively update translations.
+   */
+  get onLangChange$(): Observable<any> {
+    return this.translate?.onLangChange ?? of(null);
+  }
+
   constructor(@Optional() private translate?: TranslateService) {}
 
   /**

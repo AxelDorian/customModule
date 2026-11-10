@@ -1,0 +1,60 @@
+<div class="no-results-container" (keydown)="onKeydown($event)" role="region" [attr.aria-label]="translations.title">
+  <div class="no-results-card">
+    <h2 class="no-results-title">{{ translations.title }}</h2>
+    
+    <div class="no-results-content">
+      @if (searchTerm) {
+        <div class="search-term-section">
+          <p class="search-term-display">
+            <span>{{ translations.searchFor }} </span>
+            <strong class="search-term">"{{ searchTerm }}"</strong>
+            <span> {{ translations.noMatch }}</span>
+          </p>
+          <button 
+            class="copy-button"
+            (click)="copySearchTerm()"
+            type="button"
+            [attr.aria-label]="translations.copyButton + ': ' + searchTerm"
+            [attr.title]="translations.copyButton + ': ' + searchTerm">
+            @if (showCopyFeedback) {
+              <span class="copy-feedback">✓ {{ translations.copiedFeedback }}</span>
+            } @else {
+              <span class="copy-icon">📋</span>
+              <span class="copy-text">{{ translations.copyButton }}</span>
+            }
+          </button>
+          <p class="help-link">
+            <a [href]="translations.helpPageUrl" target="_blank" rel="noopener noreferrer">{{ translations.helpPageText }}</a>
+          </p>
+          <p class="contact-link">
+            <a [href]="translations.contactUrl" target="_blank" rel="noopener noreferrer">{{ translations.contactText }}</a>
+          </p>
+        </div>
+      }
+      
+     <!-- <p class="suggestions-intro">{{ translations.suggestionsTitle }}</p>
+      <ul class="suggestions-list">
+        <li>{{ translations.suggestion1 }}</li>
+        <li>{{ translations.suggestion2 }}</li>
+      </ul>-->
+      
+      <div class="alternative-searches">
+        <p class="alternative-intro">{{ translations.alternativeTitle }}</p>
+        <ul class="links-list">
+          @for (link of searchLinks; track trackByName($index, link)) {
+            <li>
+              <a 
+                [href]="link.url" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="search-link"
+                (click)="trackClick(link.name, link.category)">
+                {{ link.name }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

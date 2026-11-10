@@ -9,22 +9,23 @@ import {TranslateModule} from "@ngx-translate/core";
 import { CommonModule } from '@angular/common';
 import { MetagridComponent } from './metagrid/metagrid.component';
 import { EODComponent } from './eod/eod.component';
-import { AutoAssetSrcDirective } from './services/auto-asset-src.directive';
+import { ExternalSearchComponent } from './external-search/external-search.component';
+import { NoResultsComponent } from './no-results/no-results.component';
 
 export const AppModule = ({providers}: {providers:any}) => {
   @NgModule({
     declarations: [
-    AppComponent,
-    AutoAssetSrcDirective
+    AppComponent
     ],
-    exports: [AutoAssetSrcDirective],
     imports: [
       BrowserModule,
       CommonModule,
       HttpClientModule,
       TranslateModule.forRoot({}),
       MetagridComponent,
-      EODComponent
+      EODComponent,
+      ExternalSearchComponent,
+      NoResultsComponent
     ],
   providers: [...(providers || [])],
     bootstrap: []
@@ -39,10 +40,11 @@ export const AppModule = ({providers}: {providers:any}) => {
     }
 
     ngDoBootstrap(appRef: ApplicationRef) {
+      console.log('[AppModule] Bootstrap starting, selectorComponentMap:', Array.from(selectorComponentMap.keys()));
       for (const [key, value] of selectorComponentMap) {
         const customElement = createCustomElement(value, {injector: this.injector});
         // Log the registered constructor so remote registration is visible at runtime in the host console
-        console.log('registering remote component', key, customElement);
+        console.log('registering remote component', key, value.name, customElement);
         this.webComponentSelectorMap.set(key, customElement);
         
         // Note: Do NOT call customElements.define() here. The host (NDE) is responsible for 

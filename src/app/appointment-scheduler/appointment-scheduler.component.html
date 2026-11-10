@@ -1,0 +1,77 @@
+<div class="appointment-scheduler-container">
+  <div class="spinner-overlay" *ngIf="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="scheduler-header">
+    <h2>{{ translations.title }}</h2>
+  </div>
+
+  <div class="message-alert" *ngIf="message" 
+       [class.success]="message.type === 'success'"
+       [class.error]="message.type === 'error'"
+       [class.warning]="message.type === 'warning'">
+    <button class="close-btn" (click)="clearMessage()">&times;</button>
+    <span>{{ message.text }}</span>
+  </div>
+
+  <div class="appointments-list">
+    @if (appointments.length > 0) {
+      <div class="appointment-item" *ngFor="let appointment of appointments">
+        <div class="appointment-details">
+          <div class="appointment-time">{{ formatDate(appointment.startTime) }}</div>
+          <div class="appointment-location">{{ appointment.location }}</div>
+        </div>
+        <button class="cancel-btn" (click)="onCancelAppointment(appointment.id)">
+          {{ translations.cancel }}
+        </button>
+      </div>
+    } @else {
+      <p class="no-appointments">{{ translations.noAppointments }}</p>
+    }
+  </div>
+
+  <div class="add-appointment-section">
+    <button class="add-btn" (click)="onShowForm()" *ngIf="!showForm">
+      <span class="plus-icon">+</span>
+      {{ translations.addAppointment }}
+    </button>
+  </div>
+
+  <div class="appointment-form" *ngIf="showForm">
+    <h3>{{ translations.newAppointment }}</h3>
+    
+    <div class="form-field">
+      <label>{{ translations.location }}</label>
+      <select name="location" [(ngModel)]="newEvent.location" (change)="onLocationOrDateChange()">
+        <option value="">-- Select --</option>
+        <option *ngFor="let loc of config?.locations" [value]="loc.id">{{ loc.name }}</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>{{ translations.date }}</label>
+      <input name="date" type="date" [(ngModel)]="newEvent.date" (change)="onLocationOrDateChange()" />
+    </div>
+
+    <div class="form-field" *ngIf="availableSlots.length > 0">
+      <label>{{ translations.startTime }}</label>
+      <select name="startTime" [(ngModel)]="newEvent.startTime">
+        <option value="">-- Select --</option>
+        <option *ngFor="let slot of availableSlots" [value]="slot">{{ formatDate(slot) }}</option>
+      </select>
+    </div>
+
+    <div class="no-slots" *ngIf="newEvent.location && newEvent.date && availableSlots.length === 0">
+      {{ translations.noSlotsAvailable }}
+    </div>
+
+    <div class="form-actions">
+      <button class="secondary-btn" (click)="hideForm()">{{ translations.cancel }}</button>
+      <button class="primary-btn" (click)="onSaveAppointment()" 
+              [disabled]="!newEvent.location || !newEvent.date || !newEvent.startTime">
+        {{ translations.save }}
+      </button>
+    </div>
+  </div>
+</div>

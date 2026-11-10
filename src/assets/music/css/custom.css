@@ -1,0 +1,344 @@
+
+/* Header  */
+.custom-search-bar-container .background-overlay {
+background-color: #5e5e5eba !important;
+}
+  
+.main-landing-page {
+  margin: 0 auto;
+  gap: 5rem;
+  margin-block-end: 0px;
+}
+
+nde-logo.grid-item {
+  display: none;
+}
+
+/* Topbar */
+a.main-manu-label.text-uppercase.display-flex.basic-button.mdc-button.mat-mdc-button.selected-page.mat-unthemed.mat-mdc-button-base.ng-star-inserted {
+  text-decoration: none;
+}
+
+.top-bar-background-image {
+  background-position: top !important;
+}
+
+/* Main menu */
+
+span.mdc-button__label {
+  text-decoration: none; /* Pas de soulignement par défaut */
+  text-transform: none;
+/*   color: #333; /* Couleur de texte de base */
+  transition: all 0.3s ease; /* Transition fluide pour les changements d'état */
+}
+
+/* Style du lien lorsqu'on passe la souris dessus */
+span.mdc-button__label:hover {
+  text-decoration: underline; /* Souligner au survol */
+  text-transform: none;
+  color: #069; /* Change la couleur du texte au survol */
+  background-color: #f0f0f0; /* Ajoute un fond léger au survol */
+  transform: scale(1.05); /* Agrandit légèrement le lien au survol */
+}
+
+/* Search container */
+
+.custom-search-bar-container {
+    height: 12rem !important;
+}
+
+.custom-search-bar-container h2 {
+    font-size: 3rem !important;
+}
+
+.nde-source-record h1 {
+    font-size: 3rem !important;
+}
+
+/* Main Body */
+
+.main-landing-page .welcome-announcements-container .welcome  {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .home-page-container[_ngcontent-ng-c742759394].ng-star-inserted {
+    margin-top: 1rem;
+  }
+}
+
+/* Style initial du lien pour SNL link */
+#SNL_link {
+  text-decoration: none; /* Pas de soulignement par défaut */
+  color: #069; /* Couleur de texte de base */
+  background-color: white; /* Fond blanc */
+  padding-block: 0; /* Retire l'espacement vertical par défaut (haut et bas) */
+  padding-inline: 0; /* Retire l'espacement horizontal par défaut (gauche et droite) */
+  /* font-size: 16px; /* Taille de police */
+  /* font-family: Arial, sans-serif; /* Choix de police */
+  /* font-weight: 600; /* Poids de la police */
+  /* border-radius: 4px; /* Bords arrondis */ 
+  transition: all 0.3s ease; /* Transition fluide pour les changements d'état */
+}
+
+
+/* Style du lien lorsqu'on passe la souris dessus */
+#SNL_link:hover {
+  text-decoration: underline; /* Souligner au survol */
+  color: #069; /* Change la couleur du texte au survol */
+  /* background-color: #f0f0f0; /* Ajoute un fond léger au survol */
+  /* transform: scale(1.05); /* Agrandit légèrement le lien au survol */
+}
+
+#SNL_link_1 {
+  text-decoration: none; /* Pas de soulignement par défaut */
+  color: #069; /* Couleur de texte de base */
+  /* background-color: white; /* Fond blanc */ 
+  padding-block: 0; /* Retire l'espacement vertical par défaut (haut et bas) */
+  padding-inline: 0; /* Retire l'espacement horizontal par défaut (gauche et droite) */
+  /* font-size: 16px; /* Taille de police */ 
+  /* font-family: Arial, sans-serif; /* Choix de police */ 
+  /* font-weight: 600; /* Poids de la police */ 
+  /* border-radius: 4px; /* Bords arrondis */ 
+  transition: all 0.3s ease; /* Transition fluide pour les changements d'état */
+}
+
+
+/* Style du lien lorsqu'on passe la souris dessus */
+#SNL_link_1:hover {
+  text-decoration: underline; /* Souligner au survol */
+  color: #069; /* Change la couleur du texte au survol */
+  /* background-color: #f0f0f0; /* Ajoute un fond léger au survol */
+  /* transform: scale(1.05); /* Agrandit légèrement le lien au survol */
+}
+
+/* Link menu */
+
+@media (max-width: 768px) {
+  .menu-container.width-100 {
+  display: none;
+  }
+}
+
+/* Style initial du lien sous listitem" */
+#Opening_hours_link, #FAQ_link, #Ask_a_librarian_link, #Search_tips_link, #Study_room_link {
+  text-decoration: none; /* Pas de soulignement par défaut */
+  color: #333; /* Couleur de texte de base */
+  /* font-size: 16px; /* Taille de police */
+  /* font-family: Arial, sans-serif; /* Choix de police */ 
+  /* font-weight: 600; /* Poids de la police */
+  padding: 5px 10px; /* Ajout d'un peu d'espace autour du lien */
+  border-radius: 4px; /* Bords arrondis */
+  transition: all 0.3s ease; /* Transition fluide pour les changements d'état */
+}
+
+/* Style du lien lorsqu'on passe la souris dessus */
+#Opening_hours_link:hover, #FAQ_link:hover, #Ask_a_librarian_link:hover, #Search_tips_link:hover, #Study_room_link:hover {
+  text-decoration: underline; /* Souligner au survol */
+  color: #069; /* Change la couleur du texte au survol */
+  background-color: #f0f0f0; /* Ajoute un fond léger au survol */
+  transform: scale(1.05); /* Agrandit légèrement le lien au survol */
+}
+
+/* Style pour un focus (utile pour l'accessibilité) */
+#Opening_hours_link:focus, #FAQ_link:focus, #Ask_a_librarian_link:focus, #Search_tips_link:focus, #Study_room_link:focus {
+  outline: 2px solid #069; /* Ajoute une bordure bleue autour du lien lors du focus */
+  outline-offset: 2px; /* Décale légèrement la bordure */
+}
+
+/* Optionnel : Style pour les liens visités */
+#Opening_hours_link:visited, #FAQ_link:visited, #Ask_a_librarian_link:visited, #Search_tips_link:visited, #Study_room_link:visited {
+  color: #6c757d; /* Changer la couleur une fois que le lien a été visité */
+}
+
+/* Full Display */
+
+/*Alma Viewer
+#alma-viewer-content {
+    display: none;
+}*/
+
+/*Request Title Level */
+#nde\.request\.title {
+    display: none;
+}
+
+/* hidden features */
+
+div#brief\.results\.tabs\.browseshelf {
+  display: none;
+}
+
+/* Hide browse search main container */
+div[data-qa="browsesearch-main"] {
+  display: none !important;
+}
+
+/*Source Record */
+nde-source-record h1 {
+    display:none;
+}
+
+/*ILL Form Request */
+.mat-internal-form-field {
+    align-items: self-start !important;
+    vertical-align: middle;
+}
+
+/* Mobile specific adjustments */
+@media (max-width: 768px) {
+  .main-menu-container .main-menu-label {
+    font-size: 0.875rem;
+    padding: 4px 8px;
+  }
+}
+
+/* div#nde\.request\.title {
+  display: none;
+} */
+
+/* Language Selector - Horizontal Display */
+
+/* Hide the dropdown button/trigger */
+nde-language-selector-presenter .custom-lang-dropdown button,
+nde-language-selector-presenter .custom-lang-dropdown .dropdown-trigger {
+  display: none !important;
+}
+
+/* Hide any native Primo language selector that might conflict with our custom component */
+prm-language-selector,
+.language-selector-dropdown,
+.primo-language-selector {
+  display: none !important;
+}
+
+/* Hide any language icons that might appear from Primo's native components */
+nde-language-selector-presenter .language-icon,
+nde-language-selector-presenter .custom-lang-dropdown .language-icon,
+nde-language-selector-presenter prm-icon[icon-type="language"],
+nde-language-selector-presenter .material-icons,
+nde-language-selector-presenter .mat-icon,
+prm-language-selector .language-icon,
+prm-language-selector prm-icon,
+.language-selector-icon,
+nde-language-selector-presenter prm-icon {
+  display: none !important;
+}
+
+/* Ensure our custom horizontal language selector displays properly */
+nde-language-selector-presenter .horizontal-language-selector {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+nde-language-selector-presenter .language-list {
+  display: flex !important;
+  flex-direction: row !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  align-items: center !important;
+}
+
+nde-language-selector-presenter .language-list li {
+  display: inline-flex !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+nde-language-selector-presenter .language-button {
+  min-width: 3em !important;
+  background-color: transparent !important;
+  border: none !important;
+  text-transform: uppercase !important;
+  padding: 5px 10px !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  color: #333 !important;
+  font-size: 14px !important;
+  font-weight: normal !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+}
+
+nde-language-selector-presenter .language-button:hover {
+  text-decoration: underline !important;
+  color: #069 !important;
+  background-color: #f0f0f0 !important;
+}
+
+nde-language-selector-presenter .language-button.active {
+  background-color: #485a96 !important;
+  color: #fff !important;
+}
+
+/* Mobile responsive styles for horizontal language selector */
+@media (max-width: 768px) {
+  /* Ensure native Primo language selectors are completely hidden on mobile */
+  prm-language-selector,
+  .language-selector-dropdown,
+  .primo-language-selector {
+    display: none !important;
+  }
+
+  /* Hide ALL possible language icons on mobile devices with maximum specificity */
+  nde-language-selector-presenter * prm-icon,
+  nde-language-selector-presenter * .material-icons,
+  nde-language-selector-presenter * .mat-icon,
+  nde-language-selector-presenter * svg,
+  nde-language-selector-presenter * .icon,
+  nde-language-selector-presenter prm-icon,
+  nde-language-selector-presenter .material-icons,
+  nde-language-selector-presenter .mat-icon,
+  nde-language-selector-presenter svg,
+  nde-language-selector-presenter .icon,
+  nde-language-selector-presenter .language-icon,
+  nde-language-selector-presenter [class*="icon"],
+  nde-language-selector-presenter [class*="Icon"],
+  nde-language-selector-presenter .language-button prm-icon,
+  nde-language-selector-presenter .language-button .material-icons,
+  nde-language-selector-presenter .language-button svg,
+  nde-language-selector-presenter .language-list prm-icon,
+  nde-language-selector-presenter .language-list .material-icons,
+  nde-language-selector-presenter .language-list svg {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
+    left: -9999px !important;
+  }
+
+  /* Mobile styling for our custom language selector */
+  nde-language-selector-presenter .language-button {
+    min-width: 2.5em !important;
+    padding: 8px 6px !important;
+    font-size: 13px !important;
+    border-radius: 4px !important;
+  }
+
+  /* Add gap between language items for better touch experience */
+  nde-language-selector-presenter .language-list {
+    gap: 2px !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Further optimize for small screens */
+  nde-language-selector-presenter .language-button {
+    min-width: 2.2em !important;
+    padding: 6px 4px !important;
+    font-size: 12px !important;
+  }
+
+  /* Increase gap for very small screens */
+  nde-language-selector-presenter .language-list {
+    gap: 3px !important;
+  }
+}

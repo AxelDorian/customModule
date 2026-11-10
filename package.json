@@ -12,6 +12,13 @@
     "test": "ng test",
     "postbuild": "node postbuild.js",
     "prebuild": "node prebuild.js",
+    "build:view": "node scripts/build-view.js",
+    "build:helveticat": "node scripts/build-view.js helveticat",
+    "build:swissbook": "node scripts/build-view.js swissbook",
+    "build:music": "node scripts/build-view.js music",
+    "build:helveticall": "node scripts/build-view.js helveticall",
+    "build:bsg": "node scripts/build-view.js bsg",
+    "build:posters": "node scripts/build-view.js posters",
     "run:all": "node node_modules/@angular-architects/module-federation/src/server/mf-dev-server.js"
   },
   "private": true,
