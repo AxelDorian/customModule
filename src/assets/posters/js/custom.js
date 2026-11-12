@@ -33,14 +33,11 @@
     return true;
   };
 
-  if (!placeShowcaseBeforeLandingPage()) {
-    const observer = new MutationObserver(() => {
-      if (placeShowcaseBeforeLandingPage()) {
-        observer.disconnect();
-      }
-    });
+  placeShowcaseBeforeLandingPage();
 
-    observer.observe(document.documentElement, { childList: true, subtree: true });
-  }
+  const observer = new MutationObserver(() => {
+    placeShowcaseBeforeLandingPage();
+  });
 
+  observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
