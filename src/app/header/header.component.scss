@@ -26,9 +26,31 @@
 .header-accent {
   width: calc(100% - 5rem);
   max-width: 1440px;
-  height: 4px;
-  background-color: #dc0018;
+  height: 3px;
+  background: linear-gradient(to right, #e53940 50%, #f8c6c8 50%);
+  background-size: 200% 100%;
+  background-position: right bottom;
   margin: 0 auto;
+  animation: fill-header-accent 1.5s ease-out forwards;
+}
+
+@keyframes fill-header-accent {
+  to {
+    background-position: left bottom;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-accent {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-accent {
+    animation: none;
+    background-position: left bottom;
+  }
 }
 
 /* Utility classes */

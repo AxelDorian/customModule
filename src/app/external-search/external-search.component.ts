@@ -2,6 +2,7 @@ import { Component, Input, OnInit, AfterViewInit, OnDestroy, HostListener, Optio
 import { CommonModule } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { SEARCH_TARGETS, SearchTarget } from './external-search.constants';
+import { assetBaseUrl } from '../state/asset-base.generated';
 
 // Global tracking for component instances
 declare global {
@@ -79,7 +80,7 @@ export class ExternalSearchComponent implements OnInit, AfterViewInit, OnDestroy
         if (match) return match[1];
       }
     }
-    return '/nde/custom/41SNL_51_INST-helveticat_nde';
+    return assetBaseUrl;
   }
 
   resolveImageUrl(path: string): string {

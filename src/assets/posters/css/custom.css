@@ -310,7 +310,7 @@ mat-icon.collection-icon.grey-icon-color-no-stroke {
   }
 }
 
-#Opening_hours_link, #FAQ_link, #Ask_a_librarian_link, #Search_tips_link, #Association_Swiss_Poster_Collections_link, #Partner_Institutions_link, #Explore_our_collections_link, #Reproductions_link, #Study_room_link {
+#Opening_hours_link, #FAQ_link, #Ask_a_librarian_link, #Search_tips_link, #Association_Swiss_Poster_Collections_link, #Partner_Institutions_link, #Explore_our_collections_link, #User_registration_link, #Reproductions_link, #Study_room_link {
   text-decoration: none;
   color: #333;
   padding: 5px 10px;
@@ -318,19 +318,19 @@ mat-icon.collection-icon.grey-icon-color-no-stroke {
   transition: all 0.3s ease;
 }
 
-#Opening_hours_link:hover, #FAQ_link:hover, #Ask_a_librarian_link:hover, #Search_tips_link:hover, #Association_Swiss_Poster_Collections_link:hover, #Partner_Institutions_link:hover, #Explore_our_collections_link:hover, #Reproductions_link:hover, #Study_room_link:hover {
+#Opening_hours_link:hover, #FAQ_link:hover, #Ask_a_librarian_link:hover, #Search_tips_link:hover, #Association_Swiss_Poster_Collections_link:hover, #Partner_Institutions_link:hover, #Explore_our_collections_link:hover, #User_registration_link:hover, #Reproductions_link:hover, #Study_room_link:hover {
   text-decoration: underline; 
   color: #069;
   background-color: #f0f0f0;
   transform: scale(1.05);
 }
 
-#Opening_hours_link:focus, #FAQ_link:focus, #Ask_a_librarian_link:focus, #Search_tips_link:focus, #Association_Swiss_Poster_Collections_link:focus, #Partner_Institutions_link:focus, #Explore_our_collections_link:focus, #Reproductions_link:focus, #Study_room_link:focus {
+#Opening_hours_link:focus, #FAQ_link:focus, #Ask_a_librarian_link:focus, #Search_tips_link:focus, #Association_Swiss_Poster_Collections_link:focus, #Partner_Institutions_link:focus, #Explore_our_collections_link:focus, #User_registration_link:focus, #Reproductions_link:focus, #Study_room_link:focus {
   outline: 2px solid #069;
   outline-offset: 2px;
 }
 
-#Opening_hours_link:visited, #FAQ_link:visited, #Ask_a_librarian_link:visited, #Search_tips_link:visited, #Association_Swiss_Poster_Collections_link:visited, #Partner_Institutions_link:visited, #Explore_our_collections_link:visited, #Reproductions_link:visited, #Study_room_link:visited {
+#Opening_hours_link:visited, #FAQ_link:visited, #Ask_a_librarian_link:visited, #Search_tips_link:visited, #Association_Swiss_Poster_Collections_link:visited, #Partner_Institutions_link:visited, #Explore_our_collections_link:visited, #User_registration_link:visited, #Reproductions_link:visited, #Study_room_link:visited {
   color: #6c757d;
 }
 

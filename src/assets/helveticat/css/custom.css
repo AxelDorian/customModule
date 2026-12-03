@@ -11,6 +11,11 @@ background-color: #5e5e5eba !important;
 .header-second-link {
     color: #1f2937 !important;
 }
+
+.header-first-link:hover,
+.header-second-link:hover {
+    color: #069 !important;
+}
   
 .main-landing-page {
   margin: 0 auto;
@@ -52,7 +57,7 @@ span.mdc-button__label {
 span.mdc-button__label:hover {
   text-decoration: underline; /* Souligner au survol */
   text-transform: none;
-  color: #c33841; /* Change la couleur du texte au survol */
+  color: #069 !important;
 /*     color: #069; /* Change la couleur du texte au survol */
   background-color: #f0f0f0; /* Ajoute un fond léger au survol */
   transform: scale(1.05); /* Agrandit légèrement le lien au survol */
@@ -155,59 +160,88 @@ button[data-qa="advanced_search_button"]:hover .mdc-button__label {
   }
 }
 
-.main-landing-page .welcome-announcements-container .welcome #SNL_link {
-  display: inline !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: #069 !important;
-  font: inherit !important;
-  text-decoration: none !important;
+/* welcome button styles */
+.welcome-btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  background-color: var(--sys-primary);
+  color: var(--whiteText);
+  font-weight: 500;
+  font-size: 1.125rem;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  margin-top: 1rem;
 }
 
-.main-landing-page .welcome-announcements-container .welcome #SNL_link:hover {
-  color: #069 !important;
-  text-decoration: underline !important;
+.welcome-btn:hover {
+  background-color: var(--sys-primary-hover, var(--sys-primary));
+  filter: brightness(1.1);
 }
 
-.main-landing-page .welcome-announcements-container .welcome #myLibraryCard {
-  display: inline-block !important;
-  width: fit-content;
-  padding: 0.5rem 0.75rem !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  background-color: #5e5e5e !important;
-  box-shadow: none !important;
-  color: #fff !important;
-  font-size: 0.875rem !important;
-  font-weight: 600 !important;
-  line-height: 1.2 !important;
+.welcome-btn:focus {
+  outline: 2px solid var(--sys-primary);
+  outline-offset: 2px;
+}
+
+/* SNL link */
+#SNL_link {
+  text-decoration: none;
+  color: #069;
+  background-color: white;
+  padding-block: 0;
+  padding-inline: 0;
+  transition: all 0.3s ease;
+}
+
+.SNL_link {
   text-decoration: none !important;
+  color: #069 !important;
+  background-color: white !important;
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+  transition: all 0.3s ease;
 }
 
 .SNL_link_1 {
-  text-decoration: none !important; /* Pas de soulignement par défaut */
-  color: #069 !important; /* Couleur de texte de base */
-  /* background-color: white; /* Fond blanc */ 
-  padding-block: 0; /* Retire l'espacement vertical par défaut (haut et bas) */
-  padding-inline: 0; /* Retire l'espacement horizontal par défaut (gauche et droite) */
-  /* font-size: 16px; /* Taille de police */ 
-  /* font-family: Arial, sans-serif; /* Choix de police */ 
-  /* font-weight: 600; /* Poids de la police */ 
-  /* border-radius: 4px; /* Bords arrondis */ 
-  transition: all 0.3s ease; /* Transition fluide pour les changements d'état */
+  text-decoration: none !important;
+  color: #069 !important;
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+  transition: all 0.3s ease;
 }
 
-/* Style du lien lorsqu'on passe la souris dessus */
+#SNL_link_1 {
+  text-decoration: none;
+  color: #069;
+  padding-block: 0;
+  padding-inline: 0;
+  transition: all 0.3s ease;
+}
+
+/* SNL link over */
+#SNL_link:hover {
+  text-decoration: underline;
+  color: #069 !important;
+}
+
+#SNL_link_1:hover {
+  text-decoration: underline;
+  color: #069 !important;
+}
+
+.SNL_link:hover {
+  text-decoration: underline !important;
+  color: #069 !important;
+}
+
 .SNL_link_1:hover {
-  text-decoration: underline !important; /* Souligner au survol */
-  color: #069 !important; /* Change la couleur du texte au survol */
-  /* background-color: #f0f0f0; /* Ajoute un fond léger au survol */
-  /* transform: scale(1.05); /* Agrandit légèrement le lien au survol */
+  text-decoration: underline !important;
+  color: #069 !important;
 }
-
 
 /* link menu */
 
@@ -232,7 +266,7 @@ button[data-qa="advanced_search_button"]:hover .mdc-button__label {
 /* style du lien lorsqu'on passe la souris dessus */
 #Opening_hours_link:hover, #In_search_of_link:hover, #Research_services_link:hover, #Search_tips_link:hover, #Workstations_link:hover, #User_registration_link:hover, #Reproductions_link:hover {
   text-decoration: underline; /* Souligner au survol */
-  color: #c33841 !important; /* Change la couleur du texte au survol */
+  color: #069 !important;
   background-color: #f0f0f0; /* Ajoute un fond léger au survol */
   transform: translateY(-4px) !important;
 }

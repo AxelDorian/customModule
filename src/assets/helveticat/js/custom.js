@@ -1,5 +1,3 @@
-// Temporarily disabled for testing: moving the showcase above the landing page.
-/*
 (() => {
   const viewId = new URLSearchParams(window.location.search).get('vid') || '';
   if (!viewId.endsWith(':helveticat_nde')) {
@@ -43,4 +41,3 @@
 
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
-*/
