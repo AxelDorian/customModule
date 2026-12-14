@@ -60,10 +60,10 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
       en: 'https://www.nb.admin.ch/snl/en/home.html'
     },
     headerLinks: {
-      de: { first: 'Swissbook', second: 'Das Schweizer Buch', logoAlt: 'Swissbook logo' },
-      fr: { first: 'Swissbook', second: 'Le Livre suisse', logoAlt: 'Swissbook logo' },
-      it: { first: 'Swissbook', second: 'Il Libro svizzero', logoAlt: 'Swissbook logo' },
-      en: { first: 'Swissbook', second: 'Swissbook', logoAlt: 'Swissbook logo' }
+      de: { first: 'Das Schweizer Buch. Die Nationalbibliografie', second: 'Schweizerische Nationalbibliothek NB', logoAlt: 'Swissbook logo' },
+      fr: { first: 'Le Livre suisse. La bibliographie nationale', second: 'Bibliothèque nationale suisse BN', logoAlt: 'Swissbook logo' },
+      it: { first: 'Il Libro svizzero. La bibliografia nazionale', second: 'Biblioteca nazionale svizzera BN', logoAlt: 'Swissbook logo' },
+      en: { first: 'The Swiss Book. The National Bibliography', second: 'Swiss National Library NL', logoAlt: 'Swissbook logo' }
     }
   },
   music: {
@@ -76,10 +76,10 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
       en: 'https://www.nb.admin.ch/snl/en/home.html'
     },
     headerLinks: {
-      de: { first: 'Music', second: 'Das Schweizer Buch Musikalien', logoAlt: 'Music logo' },
-      fr: { first: 'Music', second: 'Le Livre suisse Musique', logoAlt: 'Music logo' },
-      it: { first: 'Music', second: 'Il Libro svizzero Musica', logoAlt: 'Music logo' },
-      en: { first: 'Music', second: 'Swissbook Music', logoAlt: 'Music logo' }
+      de: { first: 'Das Schweizer Buch - Musiknoten. Die Nationalbibliografie', second: 'Schweizerische Nationalbibliothek NB', logoAlt: 'Music logo' },
+      fr: { first: 'Le Livre suisse - Partitions musicales. La bibliographie nationale', second: 'Bibliothèque nationale suisse BN', logoAlt: 'Music logo' },
+      it: { first: 'Il Libro svizzero - Partiture musicali. La bibliografia nazionale', second: 'Biblioteca nazionale svizzera BN', logoAlt: 'Music logo' },
+      en: { first: 'The Swiss Book - Musical scores. The National Bibliography', second: 'Swiss National Library NL', logoAlt: 'Music logo' }
     }
   },
   bsg: {

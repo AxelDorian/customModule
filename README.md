@@ -403,7 +403,7 @@ export class TestBottomComponent {
 
 ---
 
-If your add-on includes assets such as images, you can ensure a complete separation between the frontend code and asset deployment. To achieve this, set `ASSET_BASE_URL` to point to your designated static folder, allowing your add-on to reference assets independently of the core application.
+If your add-on includes assets such as images, you can ensure a complete separation between the frontend code and asset deployment. To achieve this, set `ASSET_BASE_URL` to point to your designated static folder, allowing your add-on to reference assets independently of the core application. The prebuild step also uses this value to set the shared fallback footer stylesheet path for the active view.
 
 ![Access Assets via ASSET_BASE_URL](./readme-files/access-assets.png)
 

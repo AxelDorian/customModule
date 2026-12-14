@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const archiver = require('archiver');
+const { shouldExcludeHeaderHtml } = require('./scripts/package-utils');
 require('dotenv').config({ path: './build-settings.env' });
 
 const distPath = path.join(__dirname, 'dist', 'custom-module');
@@ -51,8 +52,7 @@ function renameAndArchive() {
             if (
                 entryName === '.gitkeep' ||
                 (path.extname(entryName) === '.json' && !isLoadingAnimation) ||
-                entryName === 'header.html' ||
-                /^header_[a-z]{2}\.html$/.test(entryName)
+                shouldExcludeHeaderHtml(entryName, process.env.ADDON_NAME)
             ) {
                 return false;
             }

@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { updateFallbackFooterStylesheetLinks } = require('./scripts/update-fallback-footer-links');
 
 const envFilePath = path.resolve(__dirname, 'build-settings.env');
 const bootstrapPath = path.resolve(__dirname, 'src/bootstrap.ts');
@@ -56,6 +57,13 @@ if (match) {
 // --- Handle ASSET_BASE_URL ---
 const assetBaseMatch = envContent.match(/^ASSET_BASE_URL=(.*)$/m);
 const assetBaseUrl = assetBaseMatch ? assetBaseMatch[1].trim() : '';
+if (!assetBaseUrl) {
+    throw new Error('ASSET_BASE_URL must be set in build-settings.env.');
+}
+updateFallbackFooterStylesheetLinks(
+    assetBaseUrl,
+    path.resolve(__dirname, 'src/assets/header-footer')
+);
 const enableMetagrid = envValues.ENABLE_METAGRID !== 'false' && envValues.ENABLE_METAGRID !== '0' && envValues.ENABLE_METAGRID !== 'off';
 const enableExternalSearch = envValues.ENABLE_EXTERNAL_SEARCH !== 'false' && envValues.ENABLE_EXTERNAL_SEARCH !== '0' && envValues.ENABLE_EXTERNAL_SEARCH !== 'off';
 
