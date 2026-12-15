@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, AfterViewInit, OnDestroy, HostListener, Optional } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
-import { SEARCH_TARGETS, SearchTarget } from './external-search.constants';
+import { getSearchTargetsForBuild, SearchTarget } from './external-search.constants';
 import { assetBaseUrl } from '../state/asset-base.generated';
 
 // Global tracking for component instances
@@ -21,7 +21,7 @@ declare global {
 export class ExternalSearchComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() hostComponent?: any;
 
-  searchTargets: SearchTarget[] = SEARCH_TARGETS;
+  searchTargets: SearchTarget[] = getSearchTargetsForBuild(assetBaseUrl);
   queries: string[] = [];
   shouldRender = false;
   primoHasResults = true;

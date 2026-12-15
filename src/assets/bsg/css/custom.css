@@ -318,9 +318,25 @@ button[data-qa="advanced_search_button"]:hover .mdc-button__label {
     display: none;
 }*/
 
-/*Request Title Level */
+/* Request Title Level */
 #nde\.request\.title {
     display: none;
+}
+
+/* Facet Search */
+
+h3[id^="filter-group-label-"] {
+    display: block;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+}
+
+.mat-expansion-panel-header:has(h3[id^="filter-group-label-"]) {
+    height: auto !important;
+    min-height: 48px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
 }
 
 /* hidden features */
@@ -330,14 +346,11 @@ nde-user-area {
     display: none !important;
 }
 
-.mat-mdc-snack-bar-handset, .mat-mdc-snack-bar-container, .mat-mdc-snack-bar-label
-Specificity: (0,1,0)
- {
-    display: none ! important;
+.mat-mdc-snack-bar-handset,
+.mat-mdc-snack-bar-container,
+.mat-mdc-snack-bar-label {
+    display: none !important;
     flex: 1 1 auto;
-}
-.mat-mdc-snack-bar-container {
-    display: none ! important;
 }
 
 div#brief\.results\.tabs\.browseshelf {

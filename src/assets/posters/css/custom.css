@@ -115,6 +115,7 @@ a.collection-path {
   font-weight: 500;
   color: #b51a57 !important;
   display: -webkit-box;
+  line-clamp: 2;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -353,15 +354,13 @@ nde-user-area {
     display: none !important;
 }
 
-.mat-mdc-snack-bar-handset, .mat-mdc-snack-bar-container, .mat-mdc-snack-bar-label
-Specificity: (0,1,0)
- {
-    display: none ! important;
+.mat-mdc-snack-bar-handset,
+.mat-mdc-snack-bar-container,
+.mat-mdc-snack-bar-label {
+    display: none !important;
     flex: 1 1 auto;
 }
-.mat-mdc-snack-bar-container {
-    display: none ! important;
-}
+
  /* sign-in popup 
 .cdk-overlay-container {
     display: none ! important;

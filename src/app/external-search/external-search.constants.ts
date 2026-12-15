@@ -61,6 +61,15 @@ function defaultQueryMapper(queries: string[], filters: string[]): string {
  * Each target defines an external system to search
  */
 export const SEARCH_TARGETS: SearchTarget[] = [
+    {
+    name: 'Helveticat',
+    url: 'https://nb-helveticat.primo.exlibrisgroup.com/nde/search?tab=LibraryCatalog&search_scope=MyInstitution&vid=41SNL_51_INST:helveticat_nde&query=',
+    img: 'assets/images/swiss.png',
+    img_2: 'assets/images/logo_placeholder.png',
+    alt: 'Helveticat',
+    language: `&lang=${getBrowserLanguage()}`,
+    mapping: defaultQueryMapper
+  },
   {
     name: 'swisscovery',
     url: 'https://swisscovery.slsp.ch/discovery/search?tab=41SLSP_NETWORK&search_scope=DN_and_CI&vid=41SLSP_NETWORK:VU1_UNION&query=any,contains,',
@@ -123,16 +132,16 @@ export const SEARCH_TARGETS: SearchTarget[] = [
   },
   {
     name: 'BSG',
-    url: 'https://www.bsg.nb.admin.ch/discovery/search?tab=LibraryCatalog&search_scope=MyInstitution&vid=41SNL_54_INST:bsg&query=any,contains,',
+    url: 'https://nb-bsg.primo.exlibrisgroup.com/nde/search?tab=LibraryCatalog&search_scope=MyInstitution&vid=41SNL_54_INST:bsg_nde&query=',
     img: 'assets/images/swiss.png',
     img_2: 'assets/images/logo_placeholder.png',
-    alt: 'Posters',
+    alt: 'BSG',
     language: `&lang=${getBrowserLanguage()}`,
     mapping: defaultQueryMapper
   },
   {
     name: 'Posters',
-    url: 'https://www.posters.nb.admin.ch/discovery/search?tab=LibraryCatalog&search_scope=MyInstitution&vid=41SNL_53_INST:posters&query=any,contains,',
+    url: 'https://nb-posters.primo.exlibrisgroup.com/nde/search?tab=LibraryCatalog&search_scope=MyInstitution&vid=41SNL_53_INST:posters_nde&query=',
     img: 'assets/images/swiss.png',
     img_2: 'assets/images/logo_placeholder.png',
     alt: 'Posters',
@@ -181,3 +190,15 @@ export const SEARCH_TARGETS: SearchTarget[] = [
     mapping: defaultQueryMapper
   }
 ];
+
+export function getSearchTargetsForBuild(buildAssetBaseUrl: string): SearchTarget[] {
+  const hiddenTargetsByBuild: Record<string, string[]> = {
+    '-helveticat_nde': ['Helveticat'],
+    '-bsg_nde': ['BSG'],
+    '-helveticall_nde': ['BSG', 'Helveticat', 'Posters']
+  };
+  const hiddenTargets = Object.entries(hiddenTargetsByBuild)
+    .find(([buildSuffix]) => buildAssetBaseUrl.endsWith(buildSuffix))?.[1] || [];
+
+  return SEARCH_TARGETS.filter(target => !hiddenTargets.includes(target.name));
+}

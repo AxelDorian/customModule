@@ -325,8 +325,23 @@ button[data-qa="advanced_search_button"]:hover .mdc-button__label {
     display: none;
 }
 
-/* hidden features */
+/* Facet Search */
 
+h3[id^="filter-group-label-"] {
+    display: block;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+}
+
+.mat-expansion-panel-header:has(h3[id^="filter-group-label-"]) {
+    height: auto !important;
+    min-height: 48px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+}
+
+/* hidden features */
 
 div#brief\.results\.tabs\.browseshelf {
   display: none;

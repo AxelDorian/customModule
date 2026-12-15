@@ -92,10 +92,10 @@ const HEADER_CONFIGS: Record<string, HeaderConfig> = {
       en: 'https://www.nb.admin.ch/snl/en/home.html'
     },
     headerLinks: {
-      de: { first: 'BSG', second: 'Bibliographie der Schweizergeschichte', logoAlt: 'BSG logo' },
-      fr: { first: 'BSG', second: 'Bibliographie de l\'histoire suisse', logoAlt: 'BSG logo' },
-      it: { first: 'BSG', second: 'Bibliografia della storia svizzera', logoAlt: 'BSG logo' },
-      en: { first: 'BSG', second: 'Bibliography of Swiss History', logoAlt: 'BSG logo' }
+      de: { first: 'Bibliographie der Schweizergeschichte', second: 'Schweizerische Nationalbibliothek NB', logoAlt: 'BSG logo' },
+      fr: { first: 'Bibliographie de l\'histoire suisse', second: 'Bibliothèque nationale suisse BN', logoAlt: 'BSG logo' },
+      it: { first: 'Bibliografia della storia svizzera', second: 'Biblioteca nazionale svizzera BN', logoAlt: 'BSG logo' },
+      en: { first: 'Bibliography of Swiss History', second: 'Swiss National Library NL', logoAlt: 'BSG logo' }
     }
   },
   posters: {
